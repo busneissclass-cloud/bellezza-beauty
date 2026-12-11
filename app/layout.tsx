@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, SOCIAL } from "@/lib/site";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap", weight: ["500", "600", "700"] });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
+  description:
+    "Bellezza Beauty is a premium beauty publication sharing thoughtful skincare guides, hair care advice, fragrance explainers, and honest product recommendations for readers in the United States.",
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: "Thoughtful beauty guides, skincare insights, hair care advice, and product recommendations.",
+    url: SITE_URL,
+    images: [{ url: `${SITE_URL}/images/og-default.svg`, width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_TAGLINE },
+};
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  slogan: SITE_TAGLINE,
+  sameAs: [SOCIAL.pinterest, SOCIAL.instagram, SOCIAL.facebook],
+};
+const siteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  inLanguage: "en-US",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-US" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <JsonLd data={[orgLd, siteLd]} />
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold">
+          Skip to main content
+        </a>
+        <Header />
+        <main id="main-content" className="flex-1">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
