@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Affiliate Disclosure | Bellezza Beauty",
-  description: "How Bellezza Beauty earns money through affiliate links — and the honest status of our affiliate program applications, including the Awin rejection.",
+  description: "How Bellezza Beauty may earn money through affiliate links, and the current status of affiliate links on this site.",
   path: "/affiliate-disclosure",
 });
 
@@ -18,7 +18,7 @@ export default function Page() {
         <h2 className="font-display text-2xl pt-4">Affiliate Links</h2>
         <p>Some links on Bellezza Beauty may be affiliate links. If you click one and make a purchase, we may earn a commission at no extra cost to you. Affiliate links on this site use sponsored and nofollow link attributes, as search engines and affiliate programs require.</p>
         <h2 className="font-display text-2xl pt-4">Current Status — Please Read</h2>
-        <p>As of December 2026, Bellezza Beauty has NO approved affiliate program membership. Our application to Awin was reviewed and rejected on 11 December 2026, and we have not yet applied to Amazon Associates, Impact, or CJ Affiliate. That means no affiliate links are currently live on this site, and no product card or button on this site links to a retailer for a commission. When a program approves us, links will be added only with verified URLs, and this page will be updated.</p>
+        <p>As of December 2026, no affiliate links are live on Bellezza Beauty, and no product card or button on this site links to a retailer for a commission. When affiliate links are added, they will use verified retailer URLs, be marked as sponsored, and this page will be updated to name the programs involved.</p>
         <h2 className="font-display text-2xl pt-4">Editorial Independence</h2>
         <p>Affiliate relationships never influence what we recommend. We recommend products because we believe they are genuinely useful, not because they pay a commission. Our Editorial Policy explains this in full.</p>
         <h2 className="font-display text-2xl pt-4">Amazon Associates</h2>
