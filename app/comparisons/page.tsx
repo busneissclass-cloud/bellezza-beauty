@@ -3,6 +3,7 @@ import { allArticles } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ComparisonTable from "@/components/affiliate/ComparisonTable";
+import AffiliateProductSection from "@/components/affiliate/AffiliateProductSection";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -48,6 +49,7 @@ export default function Comparisons() {
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {articles.map((a) => <ArticleCard key={a.slug} article={a} />)}
       </div>
+      <AffiliateProductSection categories={["fragrance", "hair-care"]} perCategory={2} title="Recommended Picks" />
       <p className="mt-8 text-sm text-muted">
         More comparisons are planned as new guides are published. See also our <Link href="/buying-guides" className="font-semibold underline">Buying Guides</Link>.
       </p>
