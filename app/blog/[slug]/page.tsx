@@ -9,6 +9,8 @@ import ArticleBody from "@/components/ArticleBody";
 import ArticleCard from "@/components/ArticleCard";
 import JsonLd from "@/components/JsonLd";
 import NewsletterForm from "@/components/NewsletterForm";
+import AffiliateProductSection from "@/components/affiliate/AffiliateProductSection";
+import type { AffiliateCategory } from "@/lib/affiliate";
 
 export function generateStaticParams() {
   return allArticles.map((a) => ({ slug: a.slug }));
@@ -112,6 +114,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         </section>
+      )}
+      {(["skincare", "hair-care", "fragrance", "personal-care"] as string[]).includes(article.categorySlug) && (
+        <AffiliateProductSection category={article.categorySlug as AffiliateCategory} />
       )}
       <footer className="mt-10 border-t border-line pt-8">
         <h2 className="font-display text-2xl">About the Author</h2>
