@@ -3,6 +3,7 @@ import { allArticles } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DisclosureNotice from "@/components/affiliate/DisclosureNotice";
+import AffiliateProductSection from "@/components/affiliate/AffiliateProductSection";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -32,6 +33,7 @@ export default function Reviews() {
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => <ArticleCard key={a.slug} article={a} />)}
       </div>
+      <AffiliateProductSection categories={["skincare", "hair-care"]} perCategory={2} title="Recommended Picks" />
       <p className="mt-8 text-sm text-muted">
         Looking for step-by-step choosing help? See our <Link href="/buying-guides" className="font-semibold underline">Buying Guides</Link> and <Link href="/comparisons" className="font-semibold underline">Product Comparisons</Link>.
       </p>
