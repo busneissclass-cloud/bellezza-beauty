@@ -1,3 +1,5 @@
+import AffiliateCTA from "./AffiliateCTA";
+
 // Product recommendation card. Affiliate URLs are configurable and default to
 // EMPTY — when no URL is configured, the card renders educational guidance
 // with NO link at all (never a fake or invented link).
@@ -14,7 +16,7 @@ export interface ProductCardProps {
 
 export default function ProductCard({ productName, brand, description, benefits, limitations, suitableFor, affiliateUrl, priceNote }: ProductCardProps) {
   return (
-    <div className="border border-line bg-card p-5">
+    <div className="card-lift rounded-2xl border border-line bg-card p-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-sage">{brand}</p>
       <h3 className="mt-1 font-display text-xl">{productName}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
@@ -34,16 +36,9 @@ export default function ProductCard({ productName, brand, description, benefits,
         </div>
       </div>
       <p className="mt-3 text-sm"><strong>Best for:</strong> {suitableFor}</p>
-      {affiliateUrl ? (
-        <a href={affiliateUrl} target="_blank" rel="sponsored nofollow noopener" className="mt-4 inline-block bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage">
-          Check Current Price
-        </a>
-      ) : (
-        <p className="mt-4 text-sm text-muted">
-          No retailer link is configured for this product yet. When Bellezza Beauty joins an affiliate
-          program, a verified retailer link will appear here.
-        </p>
-      )}
+      <div className="mt-4">
+        <AffiliateCTA href={affiliateUrl} label="Check Price" product={productName} />
+      </div>
     </div>
   );
 }
