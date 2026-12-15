@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.bellezzabeauty.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://bellezza-beauty-nine.vercel.app";
 // NOTE: https://www.bellezzabeauty.com is a PLACEHOLDER — the domain is not yet
 // owned or confirmed by the owner. Update NEXT_PUBLIC_SITE_URL when it is.
 
