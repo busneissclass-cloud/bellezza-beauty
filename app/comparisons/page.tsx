@@ -9,7 +9,7 @@ import ComparisonTable from "@/components/affiliate/ComparisonTable";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Product Comparisons | Bellezza Beauty",
+  title: "Product Comparisons | Nolysora",
   description:
     "Clear beauty comparisons: lip oil vs lip gloss vs lip balm, cleansing brush vs hands, hair oil vs hair serum, and eau de parfum vs eau de toilette.",
   path: "/comparisons",
