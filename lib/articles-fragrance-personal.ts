@@ -1,13 +1,13 @@
 import type { Article } from "./articles";
 
-const AUTHOR = "Bellezza Beauty Editorial Team";
+const AUTHOR = "Nolysora Editorial Team";
 const DATE = "2026-12-11";
 
 export const fragrancePersonalArticles: Article[] = [
   {
     slug: "eau-de-parfum-vs-eau-de-toilette-whats-the-difference",
     title: "Eau de Parfum vs Eau de Toilette: What's the Difference?",
-    seoTitle: "Eau de Parfum vs Eau de Toilette: What's the Difference? | Bellezza Beauty",
+    seoTitle: "Eau de Parfum vs Eau de Toilette: What's the Difference? | Nolysora",
     metaDescription:
       "Eau de parfum vs eau de toilette — concentration, longevity, strength, price, and which one suits you. A clear comparison before you buy.",
     h1: "Eau de Parfum vs Eau de Toilette: What's the Difference?",
@@ -95,7 +95,7 @@ export const fragrancePersonalArticles: Article[] = [
   {
     slug: "how-to-choose-a-perfume-that-matches-your-preferences",
     title: "How to Choose a Perfume That Matches Your Preferences",
-    seoTitle: "How to Choose a Perfume That Matches Your Preferences | Bellezza Beauty",
+    seoTitle: "How to Choose a Perfume That Matches Your Preferences | Nolysora",
     metaDescription:
       "How to choose a perfume you will actually love wearing — fragrance families, notes, testing tips, and the mistakes to avoid before you buy.",
     h1: "How to Choose a Perfume That Matches Your Preferences",
@@ -182,7 +182,7 @@ export const fragrancePersonalArticles: Article[] = [
   {
     slug: "how-to-build-a-simple-personal-care-routine",
     title: "How to Build a Simple Personal Care Routine",
-    seoTitle: "How to Build a Simple Personal Care Routine | Bellezza Beauty",
+    seoTitle: "How to Build a Simple Personal Care Routine | Nolysora",
     metaDescription:
       "A simple personal care routine for everyday life — shower, skin, hair, oral care, and grooming habits that keep you feeling clean, comfortable, and confident.",
     h1: "How to Build a Simple Personal Care Routine",

@@ -1,13 +1,13 @@
 import type { Article } from "./articles";
 
-const AUTHOR = "Bellezza Beauty Editorial Team";
+const AUTHOR = "Nolysora Editorial Team";
 const DATE = "2026-12-16";
 
 export const newArticles: Article[] = [
   {
     slug: "best-korean-skincare-routine-for-beginners",
     title: "Best Korean Skincare Routine for Beginners",
-    seoTitle: "Best Korean Skincare Routine for Beginners | Bellezza Beauty",
+    seoTitle: "Best Korean Skincare Routine for Beginners | Nolysora",
     metaDescription:
       "A simple Korean skincare routine for beginners: gentle cleansing, hydration layers, moisturizer, and sunscreen — without buying ten products at once.",
     h1: "Best Korean Skincare Routine for Beginners",
@@ -96,7 +96,7 @@ export const newArticles: Article[] = [
   {
     slug: "glass-skin-routine-step-by-step",
     title: "Glass Skin Routine Step by Step",
-    seoTitle: "Glass Skin Routine Step by Step | Bellezza Beauty",
+    seoTitle: "Glass Skin Routine Step by Step | Nolysora",
     metaDescription:
       "What glass skin really means and how to build the routine step by step: gentle cleansing, hydration layers, moisturizer, sunscreen, and realistic expectations.",
     h1: "Glass Skin Routine Step by Step",
@@ -183,7 +183,7 @@ export const newArticles: Article[] = [
   {
     slug: "how-to-use-a-gua-sha-tool-beginners-guide",
     title: "How to Use a Gua Sha Tool: A Beginner's Guide",
-    seoTitle: "How to Use a Gua Sha Tool: Beginner's Guide | Bellezza Beauty",
+    seoTitle: "How to Use a Gua Sha Tool: Beginner's Guide | Nolysora",
     metaDescription:
       "How to use a gua sha tool correctly: preparation, angle, pressure, stroke direction for face and neck, how often to use it, and safety tips for sensitive skin.",
     h1: "How to Use a Gua Sha Tool: A Beginner's Guide",
@@ -267,7 +267,7 @@ export const newArticles: Article[] = [
   {
     slug: "facial-cleansing-brush-vs-hands-what-to-know",
     title: "Facial Cleansing Brush vs Hands: What to Know",
-    seoTitle: "Facial Cleansing Brush vs Hands: What to Know | Bellezza Beauty",
+    seoTitle: "Facial Cleansing Brush vs Hands: What to Know | Nolysora",
     metaDescription:
       "Facial cleansing brush or just your hands? How each method works, who benefits, who should skip the brush, and how to cleanse without irritating your skin.",
     h1: "Facial Cleansing Brush vs Hands: What to Know",
@@ -349,7 +349,7 @@ export const newArticles: Article[] = [
   {
     slug: "how-to-choose-a-hot-air-brush-for-your-hair-type",
     title: "How to Choose a Hot Air Brush for Your Hair Type",
-    seoTitle: "How to Choose a Hot Air Brush for Your Hair Type | Bellezza Beauty",
+    seoTitle: "How to Choose a Hot Air Brush for Your Hair Type | Nolysora",
     metaDescription:
       "How to choose a hot air brush for fine, thick, curly, or short hair: barrel size, heat settings, bristle type, weight, and heat-protection tips.",
     h1: "How to Choose a Hot Air Brush for Your Hair Type",
@@ -430,7 +430,7 @@ export const newArticles: Article[] = [
   {
     slug: "how-to-build-a-simple-everyday-makeup-routine",
     title: "How to Build a Simple Everyday Makeup Routine",
-    seoTitle: "How to Build a Simple Everyday Makeup Routine | Bellezza Beauty",
+    seoTitle: "How to Build a Simple Everyday Makeup Routine | Nolysora",
     metaDescription:
       "A simple everyday makeup routine in five steps: skin prep, light base, brows, mascara, and lip color — plus how to adapt it for work, school, or weekends.",
     h1: "How to Build a Simple Everyday Makeup Routine",
@@ -517,7 +517,7 @@ export const newArticles: Article[] = [
   {
     slug: "lip-oil-vs-lip-gloss-vs-lip-balm-difference",
     title: "Lip Oil vs Lip Gloss vs Lip Balm: What's the Difference?",
-    seoTitle: "Lip Oil vs Lip Gloss vs Lip Balm: The Difference | Bellezza Beauty",
+    seoTitle: "Lip Oil vs Lip Gloss vs Lip Balm: The Difference | Nolysora",
     metaDescription:
       "Lip oil, lip gloss, or lip balm? The real differences in texture, shine, hydration, and wear — and which one suits dry lips, everyday makeup, or a polished finish.",
     h1: "Lip Oil vs Lip Gloss vs Lip Balm: What's the Difference?",
@@ -596,7 +596,7 @@ export const newArticles: Article[] = [
   {
     slug: "how-to-choose-a-mascara-for-sensitive-eyes",
     title: "How to Choose a Mascara for Sensitive Eyes",
-    seoTitle: "How to Choose a Mascara for Sensitive Eyes | Bellezza Beauty",
+    seoTitle: "How to Choose a Mascara for Sensitive Eyes | Nolysora",
     metaDescription:
       "How to choose mascara for sensitive eyes and contact lens wearers: ingredients to avoid, tubing vs waterproof formulas, brush types, and safe removal tips.",
     h1: "How to Choose a Mascara for Sensitive Eyes",

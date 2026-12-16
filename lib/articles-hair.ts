@@ -1,13 +1,13 @@
 import type { Article } from "./articles";
 
-const AUTHOR = "Bellezza Beauty Editorial Team";
+const AUTHOR = "Nolysora Editorial Team";
 const DATE = "2026-12-11";
 
 export const hairArticles: Article[] = [
   {
     slug: "how-to-build-a-hair-care-routine-for-healthy-looking-hair",
     title: "How to Build a Hair Care Routine for Healthy-Looking Hair",
-    seoTitle: "How to Build a Hair Care Routine for Healthy-Looking Hair | Bellezza Beauty",
+    seoTitle: "How to Build a Hair Care Routine for Healthy-Looking Hair | Nolysora",
     metaDescription:
       "A practical guide to building a hair care routine that fits your hair type — washing, conditioning, protecting, and the habits that keep hair looking healthy.",
     h1: "How to Build a Hair Care Routine for Healthy-Looking Hair",
@@ -102,7 +102,7 @@ export const hairArticles: Article[] = [
   {
     slug: "hair-oil-vs-hair-serum-whats-the-difference",
     title: "Hair Oil vs Hair Serum: What's the Difference?",
-    seoTitle: "Hair Oil vs Hair Serum: What's the Difference? | Bellezza Beauty",
+    seoTitle: "Hair Oil vs Hair Serum: What's the Difference? | Nolysora",
     metaDescription:
       "Hair oil vs hair serum — what each one does, which hair types they suit, how to use them, and how to choose between them.",
     h1: "Hair Oil vs Hair Serum: What's the Difference?",
@@ -193,7 +193,7 @@ export const hairArticles: Article[] = [
   {
     slug: "how-to-choose-shampoo-and-conditioner-for-your-hair-type",
     title: "How to Choose Shampoo and Conditioner for Your Hair Type",
-    seoTitle: "How to Choose Shampoo and Conditioner for Your Hair Type | Bellezza Beauty",
+    seoTitle: "How to Choose Shampoo and Conditioner for Your Hair Type | Nolysora",
     metaDescription:
       "How to choose shampoo and conditioner for fine, thick, curly, dry, oily, or color-treated hair — what to look for on the label and what to avoid.",
     h1: "How to Choose Shampoo and Conditioner for Your Hair Type",

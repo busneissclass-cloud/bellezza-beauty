@@ -1,5 +1,5 @@
 /**
- * Bellezza Beauty — product catalogue (SINGLE SOURCE OF TRUTH)
+ * Nolysora — product catalogue (SINGLE SOURCE OF TRUTH)
  * =============================================================
  * Every product the site features lives in PRODUCTS below.
  * Full plain-language instructions: AFFILIATE_SETUP.md (project root).

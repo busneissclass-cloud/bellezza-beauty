@@ -11,7 +11,7 @@ export function pageMeta(opts: {
   const url = canonical(opts.path);
   return {
     // absolute: the title already contains the brand name where wanted;
-    // this prevents the layout template from appending "| Bellezza Beauty" twice.
+    // this prevents the layout template from appending "| Nolysora" twice.
     title: { absolute: opts.title },
     description: opts.description,
     alternates: { canonical: url },

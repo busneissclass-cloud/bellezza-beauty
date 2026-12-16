@@ -1,13 +1,13 @@
 import type { Article } from "./articles";
 
-const AUTHOR = "Bellezza Beauty Editorial Team";
+const AUTHOR = "Nolysora Editorial Team";
 const DATE = "2026-12-11";
 
 export const skincareArticles: Article[] = [
   {
     slug: "how-to-build-a-simple-skincare-routine-for-beginners",
     title: "How to Build a Simple Skincare Routine for Beginners",
-    seoTitle: "How to Build a Simple Skincare Routine for Beginners | Bellezza Beauty",
+    seoTitle: "How to Build a Simple Skincare Routine for Beginners | Nolysora",
     metaDescription:
       "A beginner-friendly guide to building a simple skincare routine: the three essential steps, how to choose products for your skin type, and the mistakes to avoid.",
     h1: "How to Build a Simple Skincare Routine for Beginners",
@@ -96,7 +96,7 @@ export const skincareArticles: Article[] = [
   {
     slug: "skincare-ingredients-explained-retinol-niacinamide-hyaluronic-acid",
     title: "Skincare Ingredients Explained: Retinol, Niacinamide and Hyaluronic Acid",
-    seoTitle: "Retinol, Niacinamide & Hyaluronic Acid Explained | Bellezza Beauty",
+    seoTitle: "Retinol, Niacinamide & Hyaluronic Acid Explained | Nolysora",
     metaDescription:
       "What do retinol, niacinamide, and hyaluronic acid actually do? A clear, research-based explainer on benefits, who each ingredient suits, and how to use them safely.",
     h1: "Skincare Ingredients Explained: Retinol, Niacinamide and Hyaluronic Acid",
@@ -184,7 +184,7 @@ export const skincareArticles: Article[] = [
   {
     slug: "how-to-choose-a-moisturizer-for-your-skin-type",
     title: "How to Choose a Moisturizer for Your Skin Type",
-    seoTitle: "How to Choose a Moisturizer for Your Skin Type | Bellezza Beauty",
+    seoTitle: "How to Choose a Moisturizer for Your Skin Type | Nolysora",
     metaDescription:
       "Creams, lotions, or gels? Learn how to choose a moisturizer for dry, oily, combination, or sensitive skin — and which ingredients actually matter.",
     h1: "How to Choose a Moisturizer for Your Skin Type",
@@ -270,7 +270,7 @@ export const skincareArticles: Article[] = [
   {
     slug: "best-skincare-products-for-a-simple-morning-routine",
     title: "Best Skincare Products for a Simple Morning Routine",
-    seoTitle: "Best Skincare Products for a Simple Morning Routine | Bellezza Beauty",
+    seoTitle: "Best Skincare Products for a Simple Morning Routine | Nolysora",
     metaDescription:
       "What to look for in each step of a simple morning skincare routine — cleanser, moisturizer, and sunscreen — and how to choose products that fit your skin.",
     h1: "Best Skincare Products for a Simple Morning Routine",
@@ -315,7 +315,7 @@ export const skincareArticles: Article[] = [
     ],
     blocks: [
       { type: "p", text: "Mornings are short on time, and a skincare routine that takes twenty minutes will not survive a busy week. The good news is that a morning routine only needs three products: a cleanser, a moisturizer, and a sunscreen. This guide explains what to look for in each one, so you can choose products that fit your skin instead of buying whatever is most heavily advertised." },
-      { type: "p", text: "A note on honesty: Bellezza Beauty has not hands-on tested the products on the market for this guide, and we do not claim otherwise. Instead, this article explains what makes a product good for each step, using widely accepted dermatology guidance. When we do publish tested reviews, they will say so clearly." },
+      { type: "p", text: "A note on honesty: Nolysora has not hands-on tested the products on the market for this guide, and we do not claim otherwise. Instead, this article explains what makes a product good for each step, using widely accepted dermatology guidance. When we do publish tested reviews, they will say so clearly." },
       { type: "h2", text: "Step 1: A Gentle Cleanser", id: "cleanser" },
       { type: "p", text: "The morning cleanser has a simple job: remove the oil and sweat that accumulated overnight without stripping your skin. Look for a gentle, low-foaming or cream cleanser with a short ingredient list. Fragrance-free formulas are the safest starting point, especially for sensitive skin. Avoid cleansers that leave your face feeling tight or squeaky — that tightness means the cleanser removed too much of your skin's natural moisture." },
       { type: "h3", text: "What to look for", id: "cleanser-what-to-look-for" },

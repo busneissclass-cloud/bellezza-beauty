@@ -4,7 +4,7 @@ export const SITE_URL =
 // domain is connected, set NEXT_PUBLIC_SITE_URL to that domain in Vercel
 // (and redeploy) so canonical/sitemap/OG URLs switch over in one place.
 
-export const SITE_NAME = "Bellezza Beauty";
+export const SITE_NAME = "Nolysora";
 export const SITE_TAGLINE = "Discover Your Beauty. Make Every Choice Count.";
 
 export const SOCIAL = {
@@ -71,9 +71,9 @@ export const CATEGORIES: Category[] = [
 ];
 
 export const AUTHOR = {
-  name: "Bellezza Beauty Editorial Team",
+  name: "Nolysora Editorial Team",
   role: "Beauty Editors",
-  bio: "The Bellezza Beauty editorial team researches skincare, hair care, body care, beauty tools, and lip care and makeup so readers can make informed, confident choices. We explain ingredients, routines, and products in plain language and clearly separate researched guidance from hands-on testing.",
+  bio: "The Nolysora editorial team researches skincare, hair care, body care, beauty tools, and lip care and makeup so readers can make informed, confident choices. We explain ingredients, routines, and products in plain language and clearly separate researched guidance from hands-on testing.",
 };
 
 export function canonical(path: string): string {
