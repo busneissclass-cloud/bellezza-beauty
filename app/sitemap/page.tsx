@@ -5,8 +5,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Sitemap | Bellezza Beauty",
-  description: "A complete list of Bellezza Beauty pages, categories, articles, and products.",
+  title: "Sitemap | Nolysora",
+  description: "A complete list of Nolysora pages, categories, articles, and products.",
   path: "/sitemap",
 });
 
@@ -40,7 +40,7 @@ export default function SitemapPage() {
       <Breadcrumbs items={[{ label: "Sitemap" }]} />
       <h1 className="mt-6 font-display text-4xl">Sitemap</h1>
       <p className="mt-4 leading-relaxed text-muted">
-        Every page on Bellezza Beauty. The machine-readable XML sitemap for search engines is available at <Link href="/sitemap.xml" className="font-semibold underline">/sitemap.xml</Link>.
+        Every page on Nolysora. The machine-readable XML sitemap for search engines is available at <Link href="/sitemap.xml" className="font-semibold underline">/sitemap.xml</Link>.
       </p>
       <h2 className="mt-8 font-display text-2xl">Pages</h2>
       <ul className="mt-3 space-y-2">
