@@ -1,44 +1,146 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { Heart, Pin } from "lucide-react";
+import { productPath, type Product } from "@/lib/products";
+import { CATEGORIES, canonical } from "@/lib/site";
 import AffiliateCTA from "./AffiliateCTA";
 
-// Product recommendation card. Affiliate URLs are configurable and default to
-// EMPTY — when no URL is configured, the card renders educational guidance
-// with NO link at all (never a fake or invented link).
-export interface ProductCardProps {
-  productName: string;
-  brand: string;
-  description: string;
-  benefits: string[];
-  limitations: string[];
-  suitableFor: string;
-  affiliateUrl?: string; // leave empty until a real, verified affiliate URL exists
-  priceNote?: string; // only a verified, current price may be shown — otherwise omit
+const FAVOURITES_KEY = "bellezza-favourites";
+const FAVOURITES_EVENT = "bellezza-favourites-changed";
+
+function readFavourites(): string[] {
+  try {
+    const raw = window.localStorage.getItem(FAVOURITES_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
 }
 
-export default function ProductCard({ productName, brand, description, benefits, limitations, suitableFor, affiliateUrl, priceNote }: ProductCardProps) {
+/** Heart toggle persisted in localStorage under `bellezza-favourites`. */
+export function FavouriteButton({ product, className = "" }: { product: Product; className?: string }) {
+  const id = `${product.category}/${product.slug}`;
+  const [favourite, setFavourite] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setFavourite(readFavourites().includes(id));
+    sync();
+    window.addEventListener(FAVOURITES_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(FAVOURITES_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [id]);
+
+  const toggle = useCallback(() => {
+    const current = readFavourites();
+    const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
+    try {
+      window.localStorage.setItem(FAVOURITES_KEY, JSON.stringify(next));
+    } catch {
+      // Storage unavailable (private mode): still update this button.
+    }
+    setFavourite(next.includes(id));
+    window.dispatchEvent(new Event(FAVOURITES_EVENT));
+  }, [id]);
+
   return (
-    <div className="card-lift rounded-2xl border border-line bg-card p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-sage">{brand}</p>
-      <h3 className="mt-1 font-display text-xl">{productName}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-      {priceNote && <p className="mt-2 text-sm"><strong>Price:</strong> {priceNote}</p>}
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div>
-          <p className="text-sm font-semibold">What we like</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-muted">
-            {benefits.map((b) => <li key={b}>{b}</li>)}
-          </ul>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={favourite}
+      aria-label={
+        favourite
+          ? `Remove ${product.brand} ${product.name} from favourites`
+          : `Save ${product.brand} ${product.name} to favourites`
+      }
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-sm shadow-ink/10 backdrop-blur transition-transform hover:scale-105 ${className}`}
+    >
+      <Heart
+        className={`h-5 w-5 ${favourite ? "fill-accent-dark text-accent-dark" : "text-ink"}`}
+        aria-hidden
+      />
+    </button>
+  );
+}
+
+/**
+ * Pinterest Save button. The pin always links to the Bellezza Beauty
+ * product page — never directly to an affiliate link.
+ */
+export function PinterestSaveButton({ product, className = "" }: { product: Product; className?: string }) {
+  const params = new URLSearchParams({
+    url: canonical(productPath(product)),
+    media: canonical(product.image),
+    description: `${product.brand} ${product.name} — ${product.benefit}`,
+  });
+  return (
+    <a
+      href={`https://www.pinterest.com/pin/create/button/?${params.toString()}`}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Save ${product.brand} ${product.name} on Pinterest`}
+      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-ink shadow-sm shadow-ink/10 backdrop-blur transition-transform hover:scale-105 ${className}`}
+    >
+      <Pin className="h-4 w-4 text-accent-dark" aria-hidden />
+      Save
+    </a>
+  );
+}
+
+export default function ProductCard({ product }: { product: Product }) {
+  const category = CATEGORIES.find((c) => c.slug === product.category);
+  const href = productPath(product);
+  return (
+    <article className="card-lift group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-card">
+      <div className="relative overflow-hidden">
+        <Link href={href} className="block" aria-label={`${product.brand} ${product.name}`}>
+          <Image
+            src={product.image}
+            alt={product.image_alt}
+            width={800}
+            height={600}
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
+            className="card-media aspect-[4/3] w-full object-cover"
+          />
+        </Link>
+        <FavouriteButton product={product} className="absolute right-3 top-3" />
+        <PinterestSaveButton product={product} className="absolute bottom-3 left-3" />
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          {category && (
+            <Link
+              href={category.href}
+              className="rounded-full bg-sand/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink hover:bg-sand"
+            >
+              {category.name}
+            </Link>
+          )}
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-sage">
+            {product.subcategory}
+          </span>
         </div>
-        <div>
-          <p className="text-sm font-semibold">Things to know</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-muted">
-            {limitations.map((l) => <li key={l}>{l}</li>)}
-          </ul>
+        <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">{product.brand}</p>
+        <h3 className="mt-1 font-display text-xl leading-snug">
+          <Link href={href} className="link-underline transition-colors group-hover:text-accent-dark">
+            {product.name}
+          </Link>
+        </h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{product.benefit}</p>
+        <div className="mt-5">
+          <AffiliateCTA
+            href={product.affiliate_link}
+            product={`${product.brand} ${product.name}`}
+            className="w-full"
+          />
         </div>
       </div>
-      <p className="mt-3 text-sm"><strong>Best for:</strong> {suitableFor}</p>
-      <div className="mt-4">
-        <AffiliateCTA href={affiliateUrl} label="Check Price" product={productName} />
-      </div>
-    </div>
+    </article>
   );
 }
