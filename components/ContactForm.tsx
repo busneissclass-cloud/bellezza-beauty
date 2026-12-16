@@ -27,7 +27,7 @@ export default function ContactForm() {
         <a href="/blog" className="font-semibold underline">blog</a> first — your question may already be answered there.
       </p>
       <p className="mt-3 text-sm text-muted">
-        You can also reach Bellezza Beauty on{" "}
+        You can also reach Nolysora on{" "}
         <a href={SOCIAL.pinterest} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Pinterest</a>,{" "}
         <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Instagram</a>, or{" "}
         <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Facebook</a>.

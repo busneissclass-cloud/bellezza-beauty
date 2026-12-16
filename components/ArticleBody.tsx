@@ -48,7 +48,7 @@ export default function ArticleBody({ article }: { article: Article }) {
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted">
-            External links are provided for further reading. Bellezza Beauty is not responsible for the content of external websites.
+            External links are provided for further reading. Nolysora is not responsible for the content of external websites.
           </p>
         </section>
       )}

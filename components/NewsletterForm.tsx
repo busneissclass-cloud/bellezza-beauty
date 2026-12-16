@@ -4,13 +4,13 @@ import { SOCIAL } from "@/lib/site";
 /**
  * Follow CTA shown where a newsletter signup used to sit.
  * There is no email list yet, so instead of collecting addresses we
- * invite readers to follow Bellezza Beauty on Pinterest and Instagram,
+ * invite readers to follow Nolysora on Pinterest and Instagram,
  * where new guides and product picks are shared.
  */
 export default function NewsletterForm({ compact = false }: { compact?: boolean }) {
   return (
     <section
-      aria-labelledby="follow-bellezza-heading"
+      aria-labelledby="follow-nolysora-heading"
       className={
         compact
           ? "border border-line bg-sand/50 px-6 py-8 text-center"
@@ -21,10 +21,10 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
         Stay Inspired
       </p>
       <h2
-        id="follow-bellezza-heading"
+        id="follow-nolysora-heading"
         className="mt-2 font-display text-2xl md:text-3xl"
       >
-        Follow Bellezza Beauty
+        Follow Nolysora
       </h2>
       <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">
         New guides, ingredient explainers, and thoughtful product picks — shared
@@ -35,7 +35,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
           href={SOCIAL.pinterest}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Follow Bellezza Beauty on Pinterest (opens in a new tab)"
+          aria-label="Follow Nolysora on Pinterest (opens in a new tab)"
           className="btn-shine inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-sage"
         >
           <span className="font-display text-base font-bold leading-none" aria-hidden>
@@ -48,7 +48,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
           href={SOCIAL.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Follow Bellezza Beauty on Instagram (opens in a new tab)"
+          aria-label="Follow Nolysora on Instagram (opens in a new tab)"
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-sage hover:text-sage"
         >
           <Instagram className="h-4 w-4" aria-hidden />

@@ -189,7 +189,7 @@ export default function Header() {
           <Link
             href="/"
             className="group flex min-h-11 flex-col items-center justify-center leading-none"
-            aria-label="Bellezza Beauty — home"
+            aria-label="Nolysora — home"
           >
             <span className="flex items-center gap-3">
               <span

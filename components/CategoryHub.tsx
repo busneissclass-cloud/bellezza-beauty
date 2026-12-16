@@ -74,7 +74,7 @@ export default function CategoryHub({
         <section aria-labelledby="category-products-heading" className="mt-14">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sage">
-              Bellezza Beauty Picks
+              Nolysora Picks
             </p>
             <h2 id="category-products-heading" className="mt-2 font-display text-3xl">
               {category.name} Products We Recommend
@@ -85,7 +85,7 @@ export default function CategoryHub({
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
               <strong className="text-ink">Affiliate disclosure:</strong> Some links on this page
-              may be affiliate links. If you buy through them, Bellezza Beauty may earn a
+              may be affiliate links. If you buy through them, Nolysora may earn a
               commission at no extra cost to you.{" "}
               <Link href="/affiliate-disclosure" className="underline">
                 Read our full disclosure

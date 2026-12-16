@@ -53,7 +53,7 @@ export default function Footer() {
         <Reveal delay={120} className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-4 rounded-2xl border border-cream/15 bg-cream/5 px-6 py-7 text-center backdrop-blur-sm">
           <p className="font-display text-2xl">Start with one better choice today.</p>
           <p className="max-w-lg text-sm leading-relaxed text-cream/75">
-            Read the latest skincare, hair care, body care, and beauty guides from the Bellezza Beauty editorial team.
+            Read the latest skincare, hair care, body care, and beauty guides from the Nolysora editorial team.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
@@ -83,7 +83,7 @@ export default function Footer() {
                 href={SOCIAL.pinterest}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Bellezza Beauty on Pinterest"
+                aria-label="Nolysora on Pinterest"
                 className="icon-lift grid h-11 w-11 place-items-center rounded-full border border-cream/25 bg-cream/5 hover:border-accent hover:bg-accent hover:text-ink"
               >
                 <span className="font-display text-sm font-bold" aria-hidden>P</span>
@@ -92,7 +92,7 @@ export default function Footer() {
                 href={SOCIAL.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Bellezza Beauty on Instagram"
+                aria-label="Nolysora on Instagram"
                 className="icon-lift grid h-11 w-11 place-items-center rounded-full border border-cream/25 bg-cream/5 hover:border-accent hover:bg-accent hover:text-ink"
               >
                 <Instagram className="h-4 w-4" aria-hidden />
@@ -101,7 +101,7 @@ export default function Footer() {
                 href={SOCIAL.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Bellezza Beauty on Facebook"
+                aria-label="Nolysora on Facebook"
                 className="icon-lift grid h-11 w-11 place-items-center rounded-full border border-cream/25 bg-cream/5 hover:border-accent hover:bg-accent hover:text-ink"
               >
                 <Facebook className="h-4 w-4" aria-hidden />
@@ -151,7 +151,7 @@ export default function Footer() {
 
         {/* Amazon Associates participant statement — required on every page. */}
         <p className="mt-12 border-t border-cream/15 pt-6 text-center text-xs leading-relaxed text-cream/75 sm:text-left">
-          Bellezza Beauty is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+          Nolysora is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
         </p>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-cream/15 pt-6 text-center text-xs text-cream/75 sm:flex-row sm:text-left">
