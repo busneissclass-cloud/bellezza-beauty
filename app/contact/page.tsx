@@ -3,9 +3,9 @@ import ContactForm from "@/components/ContactForm";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Contact Bellezza Beauty",
+  title: "Contact Nolysora",
   description:
-    "Contact Bellezza Beauty — questions, corrections, suggestions, and partnership inquiries. We read every message.",
+    "Contact Nolysora — questions, corrections, suggestions, and partnership inquiries. We read every message.",
   path: "/contact",
 });
 
