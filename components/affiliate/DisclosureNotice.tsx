@@ -11,8 +11,8 @@ export default function DisclosureNotice() {
       </p>
       <p className="mt-1.5">
         As an Amazon Associate I earn from qualifying purchases. Some links on
-        this page may be affiliate links — if you buy through them, Bellezza
-        Beauty may earn a commission at no extra cost to you. Our editorial
+        this page may be affiliate links — if you buy through them, Nolysora
+        may earn a commission at no extra cost to you. Our editorial
         opinions are never influenced by commissions. Read our full{" "}
         <Link
           href="/affiliate-disclosure"

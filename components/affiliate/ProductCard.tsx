@@ -70,7 +70,7 @@ export function FavouriteButton({ product, className = "" }: { product: Product;
 }
 
 /**
- * Pinterest Save button. The pin always links to the Bellezza Beauty
+ * Pinterest Save button. The pin always links to the Nolysora
  * product page — never directly to an affiliate link.
  */
 export function PinterestSaveButton({ product, className = "" }: { product: Product; className?: string }) {

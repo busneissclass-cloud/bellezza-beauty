@@ -71,7 +71,7 @@ export default function AffiliateProductSection({
     <section aria-labelledby={headingId} className="mt-12">
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sage">
-          Bellezza Beauty Picks
+          Nolysora Picks
         </p>
         <h2 id={headingId} className="mt-2 font-display text-3xl">
           {title}
@@ -79,7 +79,7 @@ export default function AffiliateProductSection({
         <p className="mt-3 max-w-3xl leading-relaxed text-muted">{intro}</p>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
           <strong className="text-ink">Affiliate disclosure:</strong> Some links on this page may
-          be affiliate links. If you buy through them, Bellezza Beauty may earn a commission at no
+          be affiliate links. If you buy through them, Nolysora may earn a commission at no
           extra cost to you.{" "}
           <Link href="/affiliate-disclosure" className="underline">
             Read our full disclosure
