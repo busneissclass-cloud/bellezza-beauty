@@ -4,9 +4,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import NewsletterForm from "@/components/NewsletterForm";
 
 export const metadata = pageMeta({
-  title: "About Bellezza Beauty",
+  title: "About Nolysora",
   description:
-    "About Bellezza Beauty — a premium beauty publication sharing research-driven skincare, hair care, fragrance, and personal care guides for readers in the United States.",
+    "About Nolysora — a premium beauty publication sharing research-driven skincare, hair care, fragrance, and personal care guides for readers in the United States.",
   path: "/about",
 });
 
@@ -14,10 +14,10 @@ export default function About() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Breadcrumbs items={[{ label: "About Us" }]} />
-      <h1 className="mt-6 font-display text-4xl md:text-5xl">About Bellezza Beauty</h1>
+      <h1 className="mt-6 font-display text-4xl md:text-5xl">About Nolysora</h1>
       <div className="mt-6 space-y-5 leading-relaxed text-ink/90">
         <p>
-          Bellezza Beauty is a premium beauty publication for readers in the United States. We publish thoughtful guides on skincare, hair care, fragrance, and personal care — written to help you make better choices, not to sell you more products.
+          Nolysora is a premium beauty publication for readers in the United States. We publish thoughtful guides on skincare, hair care, fragrance, and personal care — written to help you make better choices, not to sell you more products.
         </p>
         <p>
           Our name comes from the Italian word for beauty, and our approach matches it: elegant, careful, and considered. We believe good beauty advice is research-driven, clearly written, and honest about what it does and does not know.
@@ -35,7 +35,7 @@ export default function About() {
         </ul>
         <h2 className="font-display text-2xl pt-2">How We Make Money</h2>
         <p>
-          Bellezza Beauty may earn commissions through affiliate links, and may in future carry display advertising and clearly labelled sponsored content. Affiliate relationships never influence our editorial choices, and every affiliate link is disclosed. Read our <Link href="/affiliate-disclosure" className="font-semibold underline">Affiliate Disclosure</Link> and our <Link href="/editorial-policy" className="font-semibold underline">Editorial Policy</Link> for the full picture.
+          Nolysora may earn commissions through affiliate links, and may in future carry display advertising and clearly labelled sponsored content. Affiliate relationships never influence our editorial choices, and every affiliate link is disclosed. Read our <Link href="/affiliate-disclosure" className="font-semibold underline">Affiliate Disclosure</Link> and our <Link href="/editorial-policy" className="font-semibold underline">Editorial Policy</Link> for the full picture.
         </p>
         <h2 className="font-display text-2xl pt-2">Contact</h2>
         <p>
