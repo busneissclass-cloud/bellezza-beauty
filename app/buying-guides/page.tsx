@@ -8,7 +8,7 @@ import ProductCard from "@/components/affiliate/ProductCard";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Beauty Buying Guides | Bellezza Beauty",
+  title: "Beauty Buying Guides | Nolysora",
   description:
     "Step-by-step beauty buying guides: how to choose a moisturizer, shampoo and conditioner, a hot air brush, mascara for sensitive eyes, and more.",
   path: "/buying-guides",
