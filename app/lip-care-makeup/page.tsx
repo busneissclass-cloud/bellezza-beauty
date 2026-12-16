@@ -4,7 +4,7 @@ import CategoryHub from "@/components/CategoryHub";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Lip Care & Makeup: Lip Mask, Lip Oil, Mascara, Blush & Setting Spray | Bellezza Beauty",
+  title: "Lip Care & Makeup: Lip Mask, Lip Oil, Mascara, Blush & Setting Spray | Nolysora",
   description: "Shop honest lip care and makeup picks \u2014 overnight lip sleeping mask, lip balm for chapped lips, tinted lip oil, lengthening mascara, liquid blush, and setting spray.",
   path: "/lip-care-makeup",
   image: "/images/category-lip-care-makeup.svg",
