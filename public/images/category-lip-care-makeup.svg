@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Abstract editorial artwork">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf0ee"/><stop offset="1" stop-color="#f3d9d4"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<path d="M300 500 V240 a100 100 0 0 1 200 0 V500 Z" fill="#c98a8a" opacity="0.35"/>
+<circle cx="400" cy="215" r="72" fill="#ffffff" opacity="0.75"/>
+<circle cx="400" cy="215" r="34" fill="#b69b83" opacity="0.55"/>
+<circle cx="180" cy="130" r="52" fill="#c98a8a" opacity="0.3"/>
+<circle cx="640" cy="360" r="66" fill="#b69b83" opacity="0.2"/>
+<path d="M0 430 C200 390 340 460 520 425 C640 402 730 440 800 420 V500 H0 Z" fill="#b69b83" opacity="0.14"/>
+</svg>
