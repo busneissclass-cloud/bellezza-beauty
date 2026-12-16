@@ -1,47 +1,61 @@
-"use client";
-import { useState } from "react";
+import { ArrowUpRight, Instagram } from "lucide-react";
+import { SOCIAL } from "@/lib/site";
 
+/**
+ * Follow CTA shown where a newsletter signup used to sit.
+ * There is no email list yet, so instead of collecting addresses we
+ * invite readers to follow Bellezza Beauty on Pinterest and Instagram,
+ * where new guides and product picks are shared.
+ */
 export default function NewsletterForm({ compact = false }: { compact?: boolean }) {
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-    if (!valid) { setError("Please enter a valid email address."); return; }
-    setError("");
-    setSubmitted(true);
-  }
-
   return (
-    <div className={compact ? "" : "border border-line bg-sand/70 px-6 py-10 text-center"}>
-      <h2 className="font-display text-2xl md:text-3xl">The Bellezza Beauty Newsletter</h2>
+    <section
+      aria-labelledby="follow-bellezza-heading"
+      className={
+        compact
+          ? "border border-line bg-sand/50 px-6 py-8 text-center"
+          : "border border-line bg-sand/70 px-6 py-10 text-center"
+      }
+    >
+      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-sage">
+        Stay Inspired
+      </p>
+      <h2
+        id="follow-bellezza-heading"
+        className="mt-2 font-display text-2xl md:text-3xl"
+      >
+        Follow Bellezza Beauty
+      </h2>
       <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">
-        One thoughtful email with new guides, ingredient explainers, and product recommendations. No spam, and you can unsubscribe at any time.
+        New guides, ingredient explainers, and thoughtful product picks — shared
+        on Pinterest and Instagram. Follow along and make every choice count.
       </p>
-      {submitted ? (
-        <div role="status" className="mx-auto mt-6 max-w-md border border-sage/40 bg-card p-4 text-sm">
-          <p className="font-semibold">Thank you — your request was noted.</p>
-          <p className="mt-1 text-muted">
-            Our newsletter provider is not connected yet, so your email has <strong>not</strong> been subscribed or stored.
-            Once the owner connects a newsletter provider, this form will subscribe you properly. Please check back soon.
-          </p>
-        </div>
-      ) : (
-        <form onSubmit={onSubmit} className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row" noValidate>
-          <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-          <input
-            id="newsletter-email" type="email" autoComplete="email" value={email}
-            onChange={(e) => setEmail(e.target.value)} placeholder="Your email address"
-            className="w-full border border-line bg-card px-4 py-3 text-sm focus:border-sage focus:outline-none" />
-          <button type="submit" className="shrink-0 bg-ink px-6 py-3 text-sm font-semibold text-white hover:bg-sage">Subscribe</button>
-        </form>
-      )}
-      {error && <p role="alert" className="mt-2 text-sm text-red-800">{error}</p>}
-      <p className="mt-3 text-xs text-muted">
-        Newsletter signup is integration-ready. No email provider is connected yet — see the Affiliate Disclosure and Privacy Policy for how subscriptions will be handled once connected.
-      </p>
-    </div>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <a
+          href={SOCIAL.pinterest}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Bellezza Beauty on Pinterest (opens in a new tab)"
+          className="btn-shine inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-sage"
+        >
+          <span className="font-display text-base font-bold leading-none" aria-hidden>
+            P
+          </span>
+          Follow on Pinterest
+          <ArrowUpRight className="h-4 w-4" aria-hidden />
+        </a>
+        <a
+          href={SOCIAL.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Bellezza Beauty on Instagram (opens in a new tab)"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-sage hover:text-sage"
+        >
+          <Instagram className="h-4 w-4" aria-hidden />
+          Follow on Instagram
+          <ArrowUpRight className="h-4 w-4" aria-hidden />
+        </a>
+      </div>
+    </section>
   );
 }
