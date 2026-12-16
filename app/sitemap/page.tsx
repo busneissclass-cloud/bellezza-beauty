@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { allArticles } from "@/lib/articles";
-import { CATEGORIES } from "@/lib/site";
+import { PRODUCTS } from "@/lib/products";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Sitemap | Bellezza Beauty",
-  description: "A complete list of Bellezza Beauty pages, categories, and articles.",
+  description: "A complete list of Bellezza Beauty pages, categories, articles, and products.",
   path: "/sitemap",
 });
 
@@ -26,6 +26,14 @@ const pages = [
   { label: "Cookie Policy", href: "/cookie-policy" },
 ];
 
+const CATEGORIES = [
+  { slug: "skincare", label: "Skincare" },
+  { slug: "hair-care", label: "Hair Care" },
+  { slug: "body-care", label: "Body Care" },
+  { slug: "beauty-tools", label: "Beauty Tools" },
+  { slug: "lip-care-makeup", label: "Lip Care & Makeup" },
+];
+
 export default function SitemapPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
@@ -43,7 +51,7 @@ export default function SitemapPage() {
       <h2 className="mt-8 font-display text-2xl">Categories</h2>
       <ul className="mt-3 space-y-2">
         {CATEGORIES.map((c) => (
-          <li key={c.slug}><Link href={c.href} className="text-sage underline hover:text-ink">{c.name}</Link></li>
+          <li key={c.slug}><Link href={`/${c.slug}`} className="text-sage underline hover:text-ink">{c.label}</Link></li>
         ))}
       </ul>
       <h2 className="mt-8 font-display text-2xl">Articles</h2>
@@ -52,6 +60,24 @@ export default function SitemapPage() {
           <li key={a.slug}><Link href={`/blog/${a.slug}`} className="text-sage underline hover:text-ink">{a.title}</Link> <span className="text-sm text-muted">— {a.category}</span></li>
         ))}
       </ul>
+      <h2 className="mt-8 font-display text-2xl">Products</h2>
+      {CATEGORIES.map((c) => {
+        const products = PRODUCTS.filter((p) => p.category === c.slug);
+        if (products.length === 0) return null;
+        return (
+          <div key={c.slug}>
+            <h3 className="mt-5 font-display text-lg">{c.label}</h3>
+            <ul className="mt-2 space-y-2">
+              {products.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.category}/${p.slug}`} className="text-sage underline hover:text-ink">{p.name}</Link>{" "}
+                  <span className="text-sm text-muted">— {p.brand}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </div>
   );
 }
