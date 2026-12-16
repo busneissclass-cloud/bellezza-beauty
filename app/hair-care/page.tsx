@@ -4,7 +4,7 @@ import CategoryHub from "@/components/CategoryHub";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Hair Care Products: Shampoo, Hair Oil, Heat Protectant & Treatments | Bellezza Beauty",
+  title: "Hair Care Products: Shampoo, Hair Oil, Heat Protectant & Treatments | Nolysora",
   description: "Shop honest hair care picks \u2014 sulfate-free shampoo, conditioner, argan hair oil, anti-frizz serum, heat protectant spray, and leave-in treatments for dry or damaged-feeling hair.",
   path: "/hair-care",
   image: "/images/category-hair-care.svg",
