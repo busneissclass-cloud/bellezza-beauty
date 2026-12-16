@@ -4,7 +4,7 @@ import CategoryHub from "@/components/CategoryHub";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Beauty Tools: Gua Sha, Hair Dryer Brush, Makeup Brushes & More | Bellezza Beauty",
+  title: "Beauty Tools: Gua Sha, Hair Dryer Brush, Makeup Brushes & More | Nolysora",
   description: "Shop honest beauty tool picks \u2014 gua sha facial tool, silicone cleansing brush, hair dryer brush, detangling brush, makeup brush set, silk pillowcase, and scalp massager.",
   path: "/beauty-tools",
   image: "/images/category-beauty-tools.svg",
