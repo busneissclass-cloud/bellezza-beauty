@@ -3,9 +3,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Affiliate Disclosure | Bellezza Beauty",
+  title: "Affiliate Disclosure | Nolysora",
   description:
-    "How Bellezza Beauty earns money through affiliate links, including our participation in the Amazon Associates Program.",
+    "How Nolysora earns money through affiliate links, including our participation in the Amazon Associates Program.",
   path: "/affiliate-disclosure",
 });
 
@@ -21,14 +21,14 @@ export default function Page() {
           As an Amazon Associate I earn from qualifying purchases.
         </p>
         <p>
-          Bellezza Beauty is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+          Nolysora is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
         </p>
       </div>
 
       <div className="mt-6 space-y-5 leading-relaxed text-ink/90">
         <h2 className="font-display text-2xl pt-4">What This Means for You</h2>
         <p>
-          Some links on Bellezza Beauty are affiliate links. When you click one
+          Some links on Nolysora are affiliate links. When you click one
           and make a qualifying purchase, the retailer may pay us a small
           commission. This never adds anything to what you pay, and it helps
           keep our guides free to read.
@@ -57,7 +57,7 @@ export default function Page() {
 
         <h2 className="font-display text-2xl pt-4">Other Affiliate Programs</h2>
         <p>
-          In addition to Amazon Associates, Bellezza Beauty may participate in
+          In addition to Amazon Associates, Nolysora may participate in
           other affiliate programs from time to time. The same rules apply to
           every affiliate link on this site, whichever retailer it leads to:
           the link is marked as sponsored, we may earn a commission on
