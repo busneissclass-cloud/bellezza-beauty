@@ -6,9 +6,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Search Bellezza Beauty",
+  title: "Search Nolysora",
   description:
-    "Search Bellezza Beauty products and guides — skincare, hair care, body care, beauty tools, and lip care & makeup.",
+    "Search Nolysora products and guides — skincare, hair care, body care, beauty tools, and lip care & makeup.",
   path: "/search",
   noindex: true,
 });
@@ -77,7 +77,7 @@ export default async function SearchPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Breadcrumbs items={[{ label: "Search" }]} />
-      <h1 className="mt-6 font-display text-4xl">Search Bellezza Beauty</h1>
+      <h1 className="mt-6 font-display text-4xl">Search Nolysora</h1>
       <form action="/search" method="get" role="search" className="mt-6 flex max-w-xl gap-2">
         <label htmlFor="search-q" className="sr-only">
           Search products and guides
