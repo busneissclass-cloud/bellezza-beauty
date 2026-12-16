@@ -35,7 +35,7 @@ export async function generateMetadata({
   const product = getProduct(category, slug);
   if (!product) return {};
   return pageMeta({
-    title: `${product.brand} ${product.name} — Honest Guide | Bellezza Beauty`,
+    title: `${product.brand} ${product.name} — Honest Guide | Nolysora`,
     description: `${product.benefit} Who it suits, how to use it, and honest answers about the ${product.brand} ${product.name}.`,
     path: productPath(product),
     image: product.image,
@@ -92,7 +92,7 @@ export default async function ProductPage({
             <PinterestSaveButton product={product} className="absolute bottom-3 left-3" />
           </div>
           <p className="mt-3 text-xs text-muted">
-            Editorial artwork by Bellezza Beauty. See the retailer page for product photos.
+            Editorial artwork by Nolysora. See the retailer page for product photos.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export default async function ProductPage({
             />
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
               <strong className="text-ink">Affiliate disclosure:</strong> Some links on this page
-              may be affiliate links. If you buy through them, Bellezza Beauty may earn a
+              may be affiliate links. If you buy through them, Nolysora may earn a
               commission at no extra cost to you.{" "}
               <Link href="/affiliate-disclosure" className="underline">
                 Read our full disclosure
