@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Abstract editorial artwork">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f3ee"/><stop offset="1" stop-color="#e8ddd2"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<path d="M250 600 V300 a150 150 0 0 1 300 0 V600 Z" fill="#65705b" opacity="0.28"/>
+<circle cx="575" cy="150" r="86" fill="#65705b" opacity="0.35"/>
+<circle cx="255" cy="430" r="58" fill="#c8a98d" opacity="0.22"/>
+<path d="M0 520 C180 470 300 560 480 515 C620 480 720 530 800 505 V600 H0 Z" fill="#c8a98d" opacity="0.14"/>
+<circle cx="175" cy="385" r="3" fill="#65705b" opacity="0.35"/><circle cx="272" cy="456" r="5" fill="#65705b" opacity="0.35"/><circle cx="369" cy="527" r="7" fill="#65705b" opacity="0.35"/><circle cx="466" cy="138" r="3" fill="#65705b" opacity="0.35"/><circle cx="563" cy="209" r="5" fill="#65705b" opacity="0.35"/><circle cx="660" cy="280" r="7" fill="#65705b" opacity="0.35"/><circle cx="137" cy="351" r="3" fill="#65705b" opacity="0.35"/>
+<rect x="305" y="300" width="240" height="170" rx="34" fill="#ffffff" opacity="0.92"/><rect x="305" y="262" width="240" height="52" rx="20" fill="#65705b"/><circle cx="425" cy="390" r="36" fill="#e8ddd2"/>
+<ellipse cx="425" cy="502" rx="130" ry="16" fill="#c8a98d" opacity="0.18"/>
+</svg>
