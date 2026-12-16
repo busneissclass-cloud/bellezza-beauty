@@ -11,8 +11,8 @@ export const fragrancePersonalArticles: Article[] = [
     metaDescription:
       "Eau de parfum vs eau de toilette — concentration, longevity, strength, price, and which one suits you. A clear comparison before you buy.",
     h1: "Eau de Parfum vs Eau de Toilette: What's the Difference?",
-    category: "Fragrance",
-    categorySlug: "fragrance",
+    category: "Body Care",
+    categorySlug: "body-care",
     primaryKeyword: "eau de parfum vs eau de toilette",
     secondaryKeywords: ["EDP vs EDT", "difference between eau de parfum and eau de toilette", "which lasts longer EDP or EDT"],
     longTailKeywords: ["eau de parfum vs eau de toilette which is better", "is eau de parfum stronger than eau de toilette", "eau de toilette vs parfum longevity"],
@@ -99,8 +99,8 @@ export const fragrancePersonalArticles: Article[] = [
     metaDescription:
       "How to choose a perfume you will actually love wearing — fragrance families, notes, testing tips, and the mistakes to avoid before you buy.",
     h1: "How to Choose a Perfume That Matches Your Preferences",
-    category: "Fragrance",
-    categorySlug: "fragrance",
+    category: "Body Care",
+    categorySlug: "body-care",
     primaryKeyword: "how to choose a perfume",
     secondaryKeywords: ["how to pick a perfume", "fragrance families explained", "how to test perfume"],
     longTailKeywords: ["how to choose a perfume for beginners", "how to find a signature scent", "what perfume should I wear quiz alternative"],
@@ -186,8 +186,8 @@ export const fragrancePersonalArticles: Article[] = [
     metaDescription:
       "A simple personal care routine for everyday life — shower, skin, hair, oral care, and grooming habits that keep you feeling clean, comfortable, and confident.",
     h1: "How to Build a Simple Personal Care Routine",
-    category: "Personal Care",
-    categorySlug: "personal-care",
+    category: "Body Care",
+    categorySlug: "body-care",
     primaryKeyword: "how to build a simple personal care routine",
     secondaryKeywords: ["simple personal care routine", "daily personal care routine", "personal care routine steps"],
     longTailKeywords: ["simple personal care routine for beginners", "morning personal care routine steps", "personal care routine for adults"],

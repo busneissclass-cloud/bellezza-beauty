@@ -38,11 +38,13 @@ export interface Article {
 import { skincareArticles } from "./articles-skincare";
 import { hairArticles } from "./articles-hair";
 import { fragrancePersonalArticles } from "./articles-fragrance-personal";
+import { newArticles } from "./articles-new";
 
 export const allArticles: Article[] = [
   ...skincareArticles,
   ...hairArticles,
   ...fragrancePersonalArticles,
+  ...newArticles,
 ];
 
 export function getArticle(slug: string): Article | undefined {
