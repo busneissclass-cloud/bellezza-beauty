@@ -1,86 +1,86 @@
 # Bellezza Beauty — Affiliate Setup Guide
 
-The site is fully set up for affiliate marketing. **No affiliate approval or
-real affiliate link exists yet**, so every product button currently shows a
-premium **"Link coming soon"** state. Nothing is fake: no invented links,
-prices, ratings, or reviews anywhere on the site.
+Every product the site features lives in **one file**: `lib/products.ts`.
+Each product has an `affiliate_link` field that starts empty (`""`).
+While it is empty, that product's gold **"Check Price on Amazon"** button
+renders disabled — muted gold and not clickable. Nothing is fake: no
+invented links, prices, or review claims anywhere on the site.
 
-When an approval arrives, adding links takes about a minute per product.
-You only ever edit **one file**: `lib/affiliate.ts`.
+When you have your own affiliate short link for a product, making its
+button live takes about a minute.
 
 ---
 
-## Where the affiliate sections appear
+## Where products appear
 
-- **Every article page** (`/blog/<slug>`) — a "Shop the Routine" section
-  matched to the article's category (skincare / hair-care / fragrance /
-  personal-care), with the affiliate disclosure shown before the first button.
-- **/reviews** — "Recommended Picks" (skincare + hair care).
-- **/buying-guides** — "Recommended Picks" (all four categories).
-- **/comparisons** — "Recommended Picks" (fragrance + hair care).
+- **Category pages** — `/skincare`, `/hair-care`, `/body-care`,
+  `/beauty-tools`, `/lip-care-makeup` — a filterable product grid
+  (sub-category chips) plus related blog guides.
+- **Product pages** — `/<category>/<slug>`, e.g.
+  `/skincare/cerave-hydrating-facial-cleanser` — benefits, how to use,
+  who it is for, FAQs, and related products.
+- **Article pages, /reviews, /buying-guides, /comparisons** — product
+  sections matched to the page's category.
 
-Each section shows product-type cards (e.g. "Gentle Foaming Cleanser",
-"Vitamin C Serum") with honest "what to look for" guidance. There are
-4 product slots per category, 16 in total, defined in `lib/affiliate.ts`.
+Fragrance and Personal Care merged into **Body Care**: `/fragrance` and
+`/personal-care` permanently redirect (301) to `/body-care`.
 
-## How to make a button go live (when a link arrives)
+## How to make a button go live
 
-1. Open `lib/affiliate.ts` and find the product slot, for example:
+1. Open `lib/products.ts` and find the product, for example:
 
    ```ts
    {
-     id: "skincare-vitamin-c-serum",
+     slug: "cerave-hydrating-facial-cleanser",
+     name: "Hydrating Facial Cleanser",
+     brand: "CeraVe",
      category: "skincare",
-     name: "Vitamin C Serum",
-     blurb: "Choose a serum that states its vitamin C form…",
-     platform: "",
-     url: "",
+     subcategory: "Cleansers",
+     ...
+     affiliate_link: "",
    }
    ```
 
-2. Paste the **real affiliate link copied from the platform dashboard**
-   into `url`, and set `platform` to one of:
-   `"amazon"`, `"awin"`, `"cj"`, `"rakuten"`, `"impact"`.
+2. Paste **your own affiliate short link, copied from your approved
+   account**, into `affiliate_link`:
 
    ```ts
-   platform: "amazon",
-   url: "https://www.amazon.com/dp/…?tag=YOUR-REAL-TAG",
+   affiliate_link: "https://amzn.to/your-own-short-link",
    ```
 
-   (Example shape only — never type a link from memory; always copy it
-   from the approved account so the tracking ID is correct.)
+   (Example shape only — never type a link or tracking tag from memory;
+   always copy it from your own account so the tracking is correct.
+   Never invent a tag.)
 
-3. Optionally rename `name` to the real product and adjust `blurb` to match
-   it. Keep it honest: never claim the product was tested if it was not,
-   and never add a price or rating unless it is verified and kept current
-   (safest is to show no price — the button already says "Check Price" and
-   the retailer page shows the live price).
+3. Save, commit, and deploy. The button automatically becomes a live
+   **"Check Price on Amazon"** button that opens in a new tab with
+   `rel="nofollow sponsored noopener"`. Prices and availability are
+   always shown on Amazon's own page — the site never displays a price,
+   so nothing can go stale.
 
-4. Save, commit, and deploy. The button automatically becomes a live
-   **"Check Price"** button with
-   `rel="sponsored nofollow noopener noreferrer"`, opens in a new tab,
-   shows a "via <Platform>" badge on the card, and fires a Google Analytics
-   `affiliate_click` event (with platform + product) **if** GA is installed.
-   No analytics ID is built in — the tracking is a no-op until GA exists.
-
-5. Also fill in the platform's `trackingId` and update its `status` note in
-   the `AFFILIATE_PLATFORMS` list at the top of the same file, so the record
-   stays accurate.
-
-To add **more** products, copy any product block, give it a new unique `id`,
-the right `category`, and paste its link the same way. To remove a product,
-delete its block. Empty `url` always means "Link coming soon" — that is the
-safe default for anything not yet approved.
+To **add a product**, copy any product block in `lib/products.ts`, give
+it a unique `slug`, the right `category`, a `subcategory` from that
+category's list in `SUBCATEGORIES`, honest copy (one benefit line,
+3–4 benefit bullets, how to use, who it is for, 2–3 FAQs), and an
+editorial SVG image in `public/images/products/` (abstract artwork,
+no brand logos, never a retailer product photo). To **remove a
+product**, delete its block. An empty `affiliate_link` always means the
+button stays disabled — that is the safe default for anything without
+a real link yet.
 
 ## Disclosure rules (already built in — keep them)
 
-- Every page with affiliate buttons shows the disclosure notice **before**
-  the first button, and the full policy lives at `/affiliate-disclosure`.
+- Every page with affiliate buttons shows a short disclosure line above
+  the product cards / next to the button, and the full policy lives at
+  `/affiliate-disclosure`.
+- Amazon Associates also requires the statement: *"As an Amazon
+  Associate I earn from qualifying purchases."* Keep it on the
+  disclosure page (and site footer) once links go live.
 - Never remove or hide the disclosure. US (FTC) rules require a clear,
   unavoidable disclosure near affiliate links — the current placement
   satisfies this.
-- Social posts/pins that lead to affiliate pages should also carry a short
-  disclosure (already in the Pinterest/Instagram/Facebook bios).
+- Social posts and pins that lead to affiliate pages should also carry
+  a short disclosure (already in the Pinterest/Instagram/Facebook bios).
 
 ## Pinterest rule (important — ban risk)
 
@@ -89,22 +89,19 @@ restrict or ban accounts for direct affiliate links on pins.
 
 Always do it this way instead:
 
-> **Pin → Bellezza Beauty article page → affiliate "Check Price" button**
+> **Pin → Bellezza Beauty product or article page → "Check Price on
+> Amazon" button**
 
-Link the pin to the relevant article on this site; the affiliate link lives
-on the article page, inside the "Shop the Routine" section, with its
-disclosure. Keep affiliate-driven pins to at most about 1 in 3 pins.
+The Save button on every product card and product page already follows
+this rule: the pin links to the Bellezza Beauty product page, and the
+affiliate link lives on that page, next to its disclosure. When you
+create pins yourself, link them to the product or article page — never
+to Amazon. Keep affiliate-driven pins to at most about 1 in 3 pins.
 
-## Current platform status (as of 2026-12-15)
+## Honest-copy rules
 
-| Platform | Status | Next step |
-| --- | --- | --- |
-| Amazon Associates | Not applied — Amazon does not allow an AI agent to apply | Owner applies himself; try store ID `bellezzabeauty` |
-| Awin | Application submitted, under review | Wait for the decision email, then add links |
-| CJ Affiliate | Publisher ID 8153444, onboarding 4/6 | Owner adds tax form + payment details, then activates |
-| Rakuten Advertising | SID 4791356, onboarding complete | Owner signs tax declaration + adds payment method |
-| Impact | Existing account, application incomplete | Finish the application, then apply to brands |
-
-No platform above has approved advertiser links yet, which is why every
-`url` in `lib/affiliate.ts` is empty. As each approval lands, paste links in
-as described above and that platform's buttons go live on the next deploy.
+- Exact product name and brand; no invented prices, review counts, or
+  sales claims.
+- No medical, hair-growth, or guaranteed-results claims. Use
+  "healthy-looking", "helps skin look…", "results vary" language.
+- Never claim a product was tested if it was not.
