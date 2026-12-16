@@ -5,9 +5,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Beauty Blog — Guides, Explainers & Comparisons | Bellezza Beauty",
+  title: "Beauty Blog — Guides, Explainers & Comparisons | Nolysora",
   description:
-    "Browse all Bellezza Beauty articles: skincare routines, hair care guides, body care, beauty tools, and lip care & makeup — research-backed, plain-language advice.",
+    "Browse all Nolysora articles: skincare routines, hair care guides, body care, beauty tools, and lip care & makeup — research-backed, plain-language advice.",
   path: "/blog",
 });
 
@@ -34,7 +34,7 @@ export default async function BlogIndex({
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Breadcrumbs items={[{ label: "Blog" }]} />
-      <h1 className="mt-6 font-display text-4xl md:text-5xl">The Bellezza Beauty Blog</h1>
+      <h1 className="mt-6 font-display text-4xl md:text-5xl">The Nolysora Blog</h1>
       <p className="mt-4 max-w-2xl leading-relaxed text-muted">
         Every article, in one place — skincare, hair care, body care, beauty tools, and lip care &amp; makeup guides written to answer real questions with research-backed, plain-language advice.
       </p>
