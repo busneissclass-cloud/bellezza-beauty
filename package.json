@@ -2,7 +2,7 @@
   "name": "bellezza-beauty",
   "version": "1.0.0",
   "private": true,
-  "description": "Bellezza Beauty — premium beauty publication and affiliate marketing website (US market).",
+  "description": "Nolysora — premium beauty publication and affiliate marketing website (US market).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

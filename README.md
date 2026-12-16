@@ -1,4 +1,4 @@
-# Bellezza Beauty
+# Nolysora
 
 A premium beauty publication and affiliate-ready website for the United States.
 **Tagline:** "Discover Your Beauty. Make Every Choice Count."
@@ -16,7 +16,7 @@ npm run start    # serve the production build
 
 ## Configuration
 Copy `.env.example` to `.env.local` and fill in values only when the owner provides them:
-- `NEXT_PUBLIC_SITE_URL` — canonical site URL (currently a **placeholder**: https://www.bellezzabeauty.com; domain not yet owned/confirmed)
+- `NEXT_PUBLIC_SITE_URL` — canonical site URL (defaults to the live https://bellezza-beauty-nine.vercel.app; set this to the custom domain in Vercel once it is connected)
 - `NEXT_PUBLIC_GA4_MEASUREMENT_ID` — Google Analytics 4 (not set up yet)
 - `NEXT_PUBLIC_GSC_VERIFICATION` — Google Search Console verification token (not set up yet)
 

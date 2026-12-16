@@ -1,4 +1,4 @@
-# Bellezza Beauty — Affiliate Setup Guide
+# Nolysora — Affiliate Setup Guide
 
 Every product the site features lives in **one file**: `lib/products.ts`.
 Each product has an `affiliate_link` field that starts empty (`""`).
@@ -89,11 +89,11 @@ restrict or ban accounts for direct affiliate links on pins.
 
 Always do it this way instead:
 
-> **Pin → Bellezza Beauty product or article page → "Check Price on
+> **Pin → Nolysora product or article page → "Check Price on
 > Amazon" button**
 
 The Save button on every product card and product page already follows
-this rule: the pin links to the Bellezza Beauty product page, and the
+this rule: the pin links to the Nolysora product page, and the
 affiliate link lives on that page, next to its disclosure. When you
 create pins yourself, link them to the product or article page — never
 to Amazon. Keep affiliate-driven pins to at most about 1 in 3 pins.
