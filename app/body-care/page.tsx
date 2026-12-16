@@ -4,7 +4,7 @@ import CategoryHub from "@/components/CategoryHub";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Body Care & Fragrance: Body Lotion, Body Wash, Perfume Mist | Bellezza Beauty",
+  title: "Body Care & Fragrance: Body Lotion, Body Wash, Perfume Mist | Nolysora",
   description: "Shop honest body care and fragrance picks \u2014 body lotion for dry skin, sulfate-free body wash, sugar scrub, hand cream, body mist, and everyday eau de parfum.",
   path: "/body-care",
   image: "/images/category-body-care.svg",
