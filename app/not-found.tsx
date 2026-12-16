@@ -2,8 +2,8 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Page Not Found — Bellezza Beauty",
-  description: "The page you are looking for does not exist or has moved. Explore Bellezza Beauty guides, categories, and articles instead.",
+  title: "Page Not Found — Nolysora",
+  description: "The page you are looking for does not exist or has moved. Explore Nolysora guides, categories, and articles instead.",
   path: "/404",
   noindex: true,
 });

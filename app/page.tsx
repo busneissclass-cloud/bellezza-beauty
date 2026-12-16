@@ -9,7 +9,7 @@ import Reveal from "@/components/Reveal";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Bellezza Beauty — Discover Your Beauty. Make Every Choice Count.",
+  title: "Nolysora — Discover Your Beauty. Make Every Choice Count.",
   description:
     "Thoughtful beauty guides for readers in the United States: skincare, hair care, body care, beauty tools, and lip care & makeup — with honest product guidance.",
   path: "/",
@@ -44,7 +44,7 @@ const hairPicks = take(newestFirst.filter((a) => a.categorySlug === "hair-care")
 const latestGuides = take(newestFirst, 6);
 
 const instagramTiles = [
-  { src: "/images/hero.svg", alt: "Elegant editorial artwork in warm beige and sage tones for Bellezza Beauty on Instagram" },
+  { src: "/images/hero.svg", alt: "Elegant editorial artwork in warm beige and sage tones for Nolysora on Instagram" },
   { src: "/images/category-skincare.svg", alt: "Abstract editorial artwork in warm beige and sage tones representing skincare" },
   { src: "/images/article-moisturizer.svg", alt: "Abstract editorial artwork in soft beige and sage tones representing moisturizer" },
   { src: "/images/category-hair-care.svg", alt: "Abstract editorial artwork in warm beige and sage tones representing hair care" },
@@ -85,7 +85,7 @@ export default function Home() {
             <span aria-hidden className="animate-spin-slow absolute -right-6 -top-6 h-28 w-28 rounded-full border border-dashed border-accent/60" />
             <span aria-hidden className="orb animate-float -bottom-8 -left-8 h-32 w-32 bg-accent/35 blur-2xl" />
             <div className="animate-float relative overflow-hidden rounded-[2rem] shadow-2xl shadow-ink/20 ring-1 ring-line">
-              <Image src="/images/hero.svg" alt="Elegant editorial artwork in warm beige and sage tones for Bellezza Beauty" width={1000} height={700} priority className="aspect-[10/7] w-full object-cover" />
+              <Image src="/images/hero.svg" alt="Elegant editorial artwork in warm beige and sage tones for Nolysora" width={1000} height={700} priority className="aspect-[10/7] w-full object-cover" />
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function Home() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <Reveal><h2 id="latest-heading" className="font-display text-3xl">Latest Beauty Guides</h2></Reveal>
-            <p className="mt-2 text-muted">More new guides from the Bellezza Beauty editorial team — beauty tools, lip care &amp; makeup, and body care.</p>
+            <p className="mt-2 text-muted">More new guides from the Nolysora editorial team — beauty tools, lip care &amp; makeup, and body care.</p>
           </div>
           <Link href="/blog" className="hidden shrink-0 text-sm font-semibold hover:text-accent-dark sm:block">View all articles →</Link>
         </div>
@@ -219,7 +219,7 @@ export default function Home() {
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-sage">
               <Instagram className="h-4 w-4 text-accent-dark" aria-hidden /> Follow along
             </p>
-            <h2 id="instagram-heading" className="mt-3 font-display text-3xl">Bellezza Beauty on Instagram</h2>
+            <h2 id="instagram-heading" className="mt-3 font-display text-3xl">Nolysora on Instagram</h2>
           </Reveal>
           <p className="mt-2 max-w-2xl text-muted">
             Daily beauty tips, routine ideas, and new guide announcements at{" "}
@@ -232,7 +232,7 @@ export default function Home() {
                   href={SOCIAL.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Bellezza Beauty on Instagram (@bellezzabeauty_skincare)"
+                  aria-label="Nolysora on Instagram (@bellezzabeauty_skincare)"
                   className="card-lift group block w-full overflow-hidden rounded-xl border border-line bg-card"
                 >
                   <Image src={tile.src} alt={tile.alt} width={600} height={600} className="card-media aspect-square w-full object-cover" />
@@ -247,14 +247,14 @@ export default function Home() {
       </section>
 
       {/* NEWSLETTER */}
-      <section aria-label="Follow Bellezza Beauty" className="mx-auto max-w-6xl px-4 py-14">
+      <section aria-label="Follow Nolysora" className="mx-auto max-w-6xl px-4 py-14">
         <Reveal><NewsletterForm /></Reveal>
       </section>
 
       {/* TRUST */}
       <section aria-labelledby="trust-heading" className="border-t border-line bg-sand/50">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <Reveal><h2 id="trust-heading" className="font-display text-3xl">Why Readers Trust Bellezza Beauty</h2></Reveal>
+          <Reveal><h2 id="trust-heading" className="font-display text-3xl">Why Readers Trust Nolysora</h2></Reveal>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <div className="card-lift rounded-xl border border-line bg-card p-6">
               <BookOpen className="animate-float h-6 w-6 text-sage" aria-hidden />
