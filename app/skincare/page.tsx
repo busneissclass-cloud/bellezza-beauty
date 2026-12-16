@@ -4,7 +4,7 @@ import CategoryHub from "@/components/CategoryHub";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Skincare Products & Routines: Cleansers, Serums, Sunscreen | Bellezza Beauty",
+  title: "Skincare Products & Routines: Cleansers, Serums, Sunscreen | Nolysora",
   description: "Shop honest skincare picks \u2014 gentle cleansers, niacinamide and vitamin C serums, toner pads, snail mucin essence, and broad-spectrum sunscreen \u2014 with plain-language guidance for every skin type.",
   path: "/skincare",
   image: "/images/category-skincare.svg",
