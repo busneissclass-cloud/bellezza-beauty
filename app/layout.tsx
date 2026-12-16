@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description:
-    "Bellezza Beauty is a premium beauty publication sharing thoughtful skincare guides, hair care advice, fragrance explainers, and honest product recommendations for readers in the United States.",
+    "Bellezza Beauty is a premium beauty publication sharing thoughtful skincare, hair care, body care, beauty tool, and lip care guides with honest product recommendations for readers in the United States.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
@@ -40,6 +41,14 @@ const siteLd = {
   name: SITE_NAME,
   url: SITE_URL,
   inLanguage: "en-US",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL.replace(/\/$/, "")}/search?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,7 +60,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <Header />
-        <main id="main-content" className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {/* Amazon Associates disclosure — required on every page,
+              clearly visible above the page content. */}
+          <div className="border-b border-line bg-sand/60">
+            <p className="mx-auto max-w-6xl px-4 py-2 text-center text-[13px] leading-relaxed text-ink/85">
+              As an Amazon Associate I earn from qualifying purchases.{" "}
+              <Link
+                href="/affiliate-disclosure"
+                className="font-semibold text-ink underline decoration-accent-dark decoration-1 underline-offset-4 transition-colors hover:text-sage"
+              >
+                Affiliate Disclosure
+              </Link>
+            </p>
+          </div>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

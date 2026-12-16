@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, FlaskConical, HeartHandshake, Search, Sparkles } from "lucide-react";
-import { allArticles, getArticlesByCategory } from "@/lib/articles";
-import { CATEGORIES } from "@/lib/site";
+import { ArrowRight, BookOpen, FlaskConical, HeartHandshake, Instagram, Search, Sparkles } from "lucide-react";
+import { allArticles, type Article } from "@/lib/articles";
+import { CATEGORIES, SOCIAL } from "@/lib/site";
 import ArticleCard from "@/components/ArticleCard";
 import NewsletterForm from "@/components/NewsletterForm";
 import Reveal from "@/components/Reveal";
@@ -11,33 +11,46 @@ import { pageMeta } from "@/lib/metadata";
 export const metadata = pageMeta({
   title: "Bellezza Beauty — Discover Your Beauty. Make Every Choice Count.",
   description:
-    "Thoughtful beauty guides, skincare insights, hair care advice, fragrance explainers, and honest product recommendations for readers in the United States.",
+    "Thoughtful beauty guides for readers in the United States: skincare, hair care, body care, beauty tools, and lip care & makeup — with honest product guidance.",
   path: "/",
   image: "/images/hero.svg",
 });
 
-const editorsPicks = [
-  "skincare-ingredients-explained-retinol-niacinamide-hyaluronic-acid",
-  "eau-de-parfum-vs-eau-de-toilette-whats-the-difference",
-  "how-to-build-a-simple-skincare-routine-for-beginners",
-];
-const reviewArticles = [
-  "best-skincare-products-for-a-simple-morning-routine",
-  "how-to-choose-a-moisturizer-for-your-skin-type",
-  "how-to-choose-shampoo-and-conditioner-for-your-hair-type",
-];
-const guideArticles = [
-  "how-to-build-a-hair-care-routine-for-healthy-looking-hair",
-  "how-to-choose-a-perfume-that-matches-your-preferences",
-  "how-to-build-a-simple-personal-care-routine",
-];
-
-function pick(slugs: string[]) {
-  return slugs.map((s) => allArticles.find((a) => a.slug === s)!).filter(Boolean);
+// Homepage sections draw from one shared pool so no article repeats across
+// sections: featured first, then category picks, then the latest remaining.
+const usedSlugs = new Set<string>();
+function take(articles: Article[], count: number): Article[] {
+  const picked = articles.filter((a) => !usedSlugs.has(a.slug)).slice(0, count);
+  picked.forEach((a) => usedSlugs.add(a.slug));
+  return picked;
 }
+function bySlug(slugs: string[]): Article[] {
+  return slugs
+    .map((slug) => allArticles.find((a) => a.slug === slug))
+    .filter((a): a is Article => Boolean(a));
+}
+const newestFirst = [...allArticles].sort((a, b) => b.published.localeCompare(a.published));
+
+const featured = take(
+  bySlug([
+    "best-korean-skincare-routine-for-beginners",
+    "glass-skin-routine-step-by-step",
+    "how-to-use-a-gua-sha-tool-beginners-guide",
+  ]),
+  3,
+);
+const skincarePicks = take(newestFirst.filter((a) => a.categorySlug === "skincare"), 3);
+const hairPicks = take(newestFirst.filter((a) => a.categorySlug === "hair-care"), 3);
+const latestGuides = take(newestFirst, 6);
+
+const instagramTiles = [
+  { src: "/images/hero.svg", alt: "Elegant editorial artwork in warm beige and sage tones for Bellezza Beauty on Instagram" },
+  { src: "/images/category-skincare.svg", alt: "Abstract editorial artwork in warm beige and sage tones representing skincare" },
+  { src: "/images/article-moisturizer.svg", alt: "Abstract editorial artwork in soft beige and sage tones representing moisturizer" },
+  { src: "/images/category-hair-care.svg", alt: "Abstract editorial artwork in warm beige and sage tones representing hair care" },
+];
 
 export default function Home() {
-  const latest = [...allArticles].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 6);
   return (
     <div>
       {/* HERO */}
@@ -108,8 +121,8 @@ export default function Home() {
       {/* FEATURED CATEGORIES */}
       <section aria-labelledby="categories-heading" className="mx-auto max-w-6xl px-4 py-14">
         <Reveal><h2 id="categories-heading" className="font-display text-3xl">Featured Categories</h2></Reveal>
-        <p className="mt-2 max-w-2xl text-muted">Four places to start — each one a complete, connected guide to a part of your routine.</p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-2 max-w-2xl text-muted">Five places to start — skincare, hair care, body care, beauty tools, and lip care &amp; makeup, each a complete, connected guide to part of your routine.</p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {CATEGORIES.map((c, i) => (
             <Reveal key={c.slug} delay={i * 110} className="flex">
               <article className="card-lift group flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-card">
@@ -135,64 +148,106 @@ export default function Home() {
       <section aria-labelledby="picks-heading" className="border-y border-line bg-sand/50">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <Reveal><h2 id="picks-heading" className="font-display text-3xl">Editor&rsquo;s Picks</h2></Reveal>
-          <p className="mt-2 text-muted">The guides our editors recommend first — the ones that answer the questions readers ask most.</p>
+          <p className="mt-2 text-muted">Our newest featured guides — the Korean skincare routine, glass skin, and gua sha basics readers are asking about now.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {pick(editorsPicks).map((a, i) => (
+            {featured.map((a, i) => (
               <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* LATEST ARTICLES */}
+      {/* SKINCARE PICKS */}
+      <section aria-labelledby="skincare-picks-heading" className="mx-auto max-w-6xl px-4 py-14">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <Reveal><h2 id="skincare-picks-heading" className="font-display text-3xl">Skincare Picks</h2></Reveal>
+            <p className="mt-2 text-muted">Routines, ingredients, and moisturizer guidance — the skincare essentials in one place.</p>
+          </div>
+          <Link href="/skincare" className="hidden shrink-0 text-sm font-semibold hover:text-accent-dark sm:block">All skincare guides →</Link>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {skincarePicks.map((a, i) => (
+            <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* HAIR CARE PICKS */}
+      <section aria-labelledby="hair-picks-heading" className="border-y border-line bg-sand/50">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <Reveal><h2 id="hair-picks-heading" className="font-display text-3xl">Hair Care Picks</h2></Reveal>
+              <p className="mt-2 max-w-2xl text-muted">Hair routines, shampoo and conditioner guidance, and clear comparisons of oils and serums.</p>
+            </div>
+            <Link href="/hair-care" className="hidden shrink-0 text-sm font-semibold hover:text-accent-dark sm:block">All hair care guides →</Link>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {hairPicks.map((a, i) => (
+              <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LATEST GUIDES */}
       <section aria-labelledby="latest-heading" className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <Reveal><h2 id="latest-heading" className="font-display text-3xl">Latest Beauty Articles</h2></Reveal>
-            <p className="mt-2 text-muted">New guides, explainers, and comparisons from the Bellezza Beauty editorial team.</p>
+            <Reveal><h2 id="latest-heading" className="font-display text-3xl">Latest Beauty Guides</h2></Reveal>
+            <p className="mt-2 text-muted">More new guides from the Bellezza Beauty editorial team — beauty tools, lip care &amp; makeup, and body care.</p>
           </div>
           <Link href="/blog" className="hidden shrink-0 text-sm font-semibold hover:text-accent-dark sm:block">View all articles →</Link>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {latest.map((a, i) => (
+          {latestGuides.map((a, i) => (
             <Reveal key={a.slug} delay={(i % 3) * 110} className="flex"><ArticleCard article={a} /></Reveal>
           ))}
         </div>
-      </section>
-
-      {/* PRODUCT REVIEWS */}
-      <section aria-labelledby="reviews-heading" className="border-y border-line bg-sand/50">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <Reveal><h2 id="reviews-heading" className="font-display text-3xl">Product Reviews</h2></Reveal>
-          <p className="mt-2 max-w-2xl text-muted">
-            Honest editorial guidance on choosing products — what to look for, what matters, and what to skip. We clearly label researched guidance and never claim testing we have not done.
-          </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {pick(reviewArticles).map((a, i) => (
-              <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
-            ))}
-          </div>
-          <p className="mt-6"><Link href="/reviews" className="text-sm font-semibold hover:text-accent-dark">All product reviews →</Link></p>
-        </div>
-      </section>
-
-      {/* BUYING GUIDES */}
-      <section aria-labelledby="guides-heading" className="mx-auto max-w-6xl px-4 py-14">
-        <Reveal><h2 id="guides-heading" className="font-display text-3xl">Buying Guides</h2></Reveal>
-        <p className="mt-2 max-w-2xl text-muted">Step-by-step guides that help you choose the right product for your skin, hair, and preferences — before you spend anything.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {pick(guideArticles).map((a, i) => (
-            <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-wrap gap-4">
-          <Link href="/buying-guides" className="text-sm font-semibold hover:text-accent-dark">All buying guides →</Link>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link href="/reviews" className="text-sm font-semibold hover:text-accent-dark">Product reviews →</Link>
+          <Link href="/buying-guides" className="text-sm font-semibold hover:text-accent-dark">Buying guides →</Link>
           <Link href="/comparisons" className="text-sm font-semibold hover:text-accent-dark">Product comparisons →</Link>
         </div>
       </section>
 
+      {/* INSTAGRAM */}
+      <section aria-labelledby="instagram-heading" className="border-y border-line bg-sand/50">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <Reveal>
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-sage">
+              <Instagram className="h-4 w-4 text-accent-dark" aria-hidden /> Follow along
+            </p>
+            <h2 id="instagram-heading" className="mt-3 font-display text-3xl">Bellezza Beauty on Instagram</h2>
+          </Reveal>
+          <p className="mt-2 max-w-2xl text-muted">
+            Daily beauty tips, routine ideas, and new guide announcements at{" "}
+            <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline hover:text-accent-dark">@bellezzabeauty_skincare</a>.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {instagramTiles.map((tile, i) => (
+              <Reveal key={tile.src} delay={i * 110} className="flex">
+                <a
+                  href={SOCIAL.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Bellezza Beauty on Instagram (@bellezzabeauty_skincare)"
+                  className="card-lift group block w-full overflow-hidden rounded-xl border border-line bg-card"
+                >
+                  <Image src={tile.src} alt={tile.alt} width={600} height={600} className="card-media aspect-square w-full object-cover" />
+                  <span className="flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-colors group-hover:text-accent-dark">
+                    <Instagram className="h-4 w-4" aria-hidden /> @bellezzabeauty_skincare
+                  </span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* NEWSLETTER */}
-      <section aria-labelledby="newsletter-heading" className="mx-auto max-w-6xl px-4 pb-14">
+      <section aria-label="Follow Bellezza Beauty" className="mx-auto max-w-6xl px-4 py-14">
         <Reveal><NewsletterForm /></Reveal>
       </section>
 
@@ -225,7 +280,6 @@ export default function Home() {
             <Search className="h-4 w-4" aria-hidden /> Looking for something specific? Try the{" "}
             <Link href="/search" className="font-semibold text-ink underline">search page</Link>.
           </p>
-          <p className="sr-only">{getArticlesByCategory("skincare").length} skincare articles published.</p>
         </div>
       </section>
     </div>

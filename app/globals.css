@@ -5,9 +5,14 @@
   --color-sand: #e8ddd2;
   --color-accent: #b69b83;
   --color-accent-dark: #9a7f68;
+  /* Lightened gold for text on dark (ink) surfaces: #b69b83 falls to
+     ~3.2:1 on the footer's lightest gradient stop, this stays ≥4.5:1. */
+  --color-accent-light: #d9c3a5;
   --color-sage: #65705b;
   --color-ink: #292522;
-  --color-muted: #77716b;
+  /* Darkened from #77716b (4.36:1 on cream) to meet WCAG AA on
+     cream, white, and sand backgrounds. */
+  --color-muted: #655e57;
   --color-card: #ffffff;
   --color-line: #eae3db;
   --font-display: "Playfair Display", Georgia, serif;
@@ -20,6 +25,12 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
 ::selection { background: #e8ddd2; }
 a { text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid #65705b; outline-offset: 2px; }
+/* Sage focus ring is only ~2.9:1 on ink; use light gold on dark chrome. */
+header :focus-visible,
+footer :focus-visible { outline-color: #d9c3a5; }
+
+/* Minimum 44px tap target for icon buttons and compact controls. */
+.tap-target { min-height: 44px; min-width: 44px; }
 
 /* ============================================================
    Bellezza Beauty — motion system
