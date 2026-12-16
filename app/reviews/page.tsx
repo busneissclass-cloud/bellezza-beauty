@@ -8,9 +8,9 @@ import ProductCard from "@/components/affiliate/ProductCard";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Product Reviews | Bellezza Beauty",
+  title: "Product Reviews | Nolysora",
   description:
-    "Honest Bellezza Beauty product guidance across skincare, hair care, body care, beauty tools, and lip care & makeup — what to look for and what to skip, with no invented ratings.",
+    "Honest Nolysora product guidance across skincare, hair care, body care, beauty tools, and lip care & makeup — what to look for and what to skip, with no invented ratings.",
   path: "/reviews",
 });
 
