@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
   description:
-    "Bellezza Beauty is a premium beauty publication sharing thoughtful skincare, hair care, body care, beauty tool, and lip care guides with honest product recommendations for readers in the United States.",
+    "Nolysora is a premium beauty publication sharing thoughtful skincare, hair care, body care, beauty tool, and lip care guides with honest product recommendations for readers in the United States.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
