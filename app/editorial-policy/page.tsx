@@ -3,8 +3,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Editorial Policy | Bellezza Beauty",
-  description: "How Bellezza Beauty researches, writes, reviews, and corrects its content — and how we keep editorial work independent from advertising and affiliate revenue.",
+  title: "Editorial Policy | Nolysora",
+  description: "How Nolysora researches, writes, reviews, and corrects its content — and how we keep editorial work independent from advertising and affiliate revenue.",
   path: "/editorial-policy",
 });
 
@@ -16,7 +16,7 @@ export default function Page() {
       <p className="mt-3 text-sm text-muted">Last updated: 11 December 2026.</p>
       <div className="mt-6 space-y-5 leading-relaxed text-ink/90">
         <h2 className="font-display text-2xl pt-4">Our Mission</h2>
-        <p>Bellezza Beauty exists to help readers in the United States make better beauty choices. We publish guides, ingredient explainers, comparisons, and buying advice that are genuinely useful, clearly written, and based on widely accepted sources.</p>
+        <p>Nolysora exists to help readers in the United States make better beauty choices. We publish guides, ingredient explainers, comparisons, and buying advice that are genuinely useful, clearly written, and based on widely accepted sources.</p>
         <h2 className="font-display text-2xl pt-4">How We Research</h2>
         <p>Our editors start from authoritative sources — including dermatology guidance from the American Academy of Dermatology, the U.S. Food and Drug Administration, and peer-reviewed research indexed in the National Library of Medicine — and we link to those sources so readers can verify our claims. We do not invent statistics, and we do not present marketing claims as facts.</p>
         <h2 className="font-display text-2xl pt-4">Testing vs. Research</h2>
