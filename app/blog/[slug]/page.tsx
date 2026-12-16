@@ -132,7 +132,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mt-8"><ArticleBody article={article} /></div>
       {products.length > 0 && (
         <section aria-labelledby="shop-the-routine-heading" className="mt-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sage">Bellezza Beauty Picks</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-sage">Nolysora Picks</p>
           <h2 id="shop-the-routine-heading" className="mt-2 font-display text-3xl">Shop the Routine</h2>
           <p className="mt-3 leading-relaxed text-muted">
             {categoryName} products our editors have researched for this routine. Open a product to see who it suits, how to use it, and what to check before you buy.
