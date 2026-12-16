@@ -3,8 +3,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Cookie Policy | Bellezza Beauty",
-  description: "What cookies Bellezza Beauty uses, why, and how to control them. Last updated 11 December 2026.",
+  title: "Cookie Policy | Nolysora",
+  description: "What cookies Nolysora uses, why, and how to control them. Last updated 11 December 2026.",
   path: "/cookie-policy",
 });
 
@@ -18,7 +18,7 @@ export default function Page() {
         <h2 className="font-display text-2xl pt-4">What Are Cookies?</h2>
         <p>Cookies are small files stored on your device that help a website work. Some cookies are essential; others are used for analytics or advertising.</p>
         <h2 className="font-display text-2xl pt-4">Cookies We Use</h2>
-        <p>At present, Bellezza Beauty uses only essential cookies needed for the website to function. No analytics cookies, advertising cookies, or third-party tracking cookies are currently installed.</p>
+        <p>At present, Nolysora uses only essential cookies needed for the website to function. No analytics cookies, advertising cookies, or third-party tracking cookies are currently installed.</p>
         <h2 className="font-display text-2xl pt-4">Cookies We May Add Later</h2>
         <p>If Google Analytics 4 or an advertising network is added in future, this policy will be updated to name the cookies, what they collect, and how long they last — before they are installed.</p>
         <h2 className="font-display text-2xl pt-4">Managing Cookies</h2>
