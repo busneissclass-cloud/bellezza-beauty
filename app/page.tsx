@@ -6,6 +6,8 @@ import { CATEGORIES, SOCIAL } from "@/lib/site";
 import ArticleCard from "@/components/ArticleCard";
 import NewsletterForm from "@/components/NewsletterForm";
 import Reveal from "@/components/Reveal";
+import { CountUp, HeroParallax } from "@/components/MotionExtras";
+import { PRODUCTS } from "@/lib/products";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -55,7 +57,12 @@ export default function Home() {
     <div>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-line">
+        <HeroParallax className="relative">
         <div aria-hidden className="gradient-pan absolute inset-0 bg-gradient-to-br from-cream via-sand/60 to-cream" />
+        <div aria-hidden className="hero-aurora" />
+        <Sparkles aria-hidden className="sparkle absolute left-[8%] top-16 h-5 w-5 text-accent" />
+        <Sparkles aria-hidden className="sparkle absolute right-[12%] top-10 h-4 w-4 text-sage" style={{ animationDelay: "-1.4s" }} />
+        <Sparkles aria-hidden className="sparkle absolute bottom-24 left-[42%] hidden h-4 w-4 text-accent-dark md:block" style={{ animationDelay: "-2.6s" }} />
         <span aria-hidden className="orb animate-float-slow -left-28 top-6 h-80 w-80 bg-accent/30 blur-3xl" />
         <span aria-hidden className="orb animate-float-slow right-0 top-24 h-72 w-72 bg-sage/25 blur-3xl" style={{ animationDelay: "-5s" }} />
         <span aria-hidden className="orb animate-pulse-soft bottom-4 left-1/3 h-44 w-44 bg-sand blur-3xl" />
@@ -66,7 +73,7 @@ export default function Home() {
               A premium beauty publication
             </p>
             <h1 className="animate-fade-up mt-5 font-display text-4xl leading-tight md:text-6xl" style={{ animationDelay: "120ms" }}>
-              Beauty Begins With <span className="text-shimmer-ink">Better Choices.</span>
+              Beauty Begins With <span className="text-shimmer-ink accent-underline">Better Choices.</span>
             </h1>
             <p className="animate-fade-up mt-5 max-w-lg leading-relaxed text-muted" style={{ animationDelay: "240ms" }}>
               Explore thoughtful beauty guides, skincare insights, haircare advice, and product recommendations to make your everyday routine simpler.
@@ -76,19 +83,44 @@ export default function Home() {
                 Explore Beauty Guides
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </Link>
-              <Link href="/skincare" className="inline-flex items-center gap-2 rounded-full border border-ink bg-card/60 px-7 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:bg-sand">
+              <Link href="/skincare" className="btn-press inline-flex items-center gap-2 rounded-full border border-ink bg-card/60 px-7 py-3.5 text-sm font-semibold backdrop-blur transition-colors hover:bg-sand">
                 Start With Skincare
               </Link>
             </div>
+            <dl className="animate-fade-up mt-9 flex gap-8" style={{ animationDelay: "480ms" }}>
+              {[
+                { value: allArticles.length, label: "Beauty guides" },
+                { value: PRODUCTS.length, label: "Product picks" },
+                { value: CATEGORIES.length, label: "Categories" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <dd className="font-display text-3xl font-semibold text-ink">
+                    <CountUp value={stat.value} />
+                  </dd>
+                  <dt className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-sage">{stat.label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="animate-fade-up relative" style={{ animationDelay: "220ms" }}>
+          <div className="animate-fade-up parallax-layer relative" style={{ animationDelay: "220ms", "--depth": "-9px" } as React.CSSProperties}>
             <span aria-hidden className="animate-spin-slow absolute -right-6 -top-6 h-28 w-28 rounded-full border border-dashed border-accent/60" />
             <span aria-hidden className="orb animate-float -bottom-8 -left-8 h-32 w-32 bg-accent/35 blur-2xl" />
             <div className="animate-float relative overflow-hidden rounded-[2rem] shadow-2xl shadow-ink/20 ring-1 ring-line">
               <Image src="/images/hero.svg" alt="Elegant editorial artwork in warm beige and sage tones for Nolysora" width={1000} height={700} priority className="aspect-[10/7] w-full object-cover" />
             </div>
+            <Link href="/skincare" className="chip-float absolute -left-3 top-8 hidden min-h-11 items-center rounded-full border border-line bg-card/85 px-4 py-2 text-xs font-semibold shadow-lg shadow-ink/10 backdrop-blur transition-colors hover:bg-sand sm:inline-flex">
+              Skincare routines
+            </Link>
+            <Link href="/hair-care" className="chip-float absolute -right-2 bottom-14 hidden min-h-11 items-center rounded-full border border-line bg-card/85 px-4 py-2 text-xs font-semibold shadow-lg shadow-ink/10 backdrop-blur transition-colors hover:bg-sand sm:inline-flex" style={{ animationDelay: "-2.2s" }}>
+              Hair care guides
+            </Link>
+            <Link href="/lip-care-makeup" className="chip-float absolute bottom-4 left-6 hidden min-h-11 items-center rounded-full border border-line bg-card/85 px-4 py-2 text-xs font-semibold shadow-lg shadow-ink/10 backdrop-blur transition-colors hover:bg-sand lg:inline-flex" style={{ animationDelay: "-3.8s" }}>
+              Lip care &amp; makeup
+            </Link>
           </div>
         </div>
+
+        </HeroParallax>
 
         {/* Categories marquee strip */}
         <div className="relative border-t border-line/70 bg-card/50 backdrop-blur">
@@ -124,7 +156,7 @@ export default function Home() {
         <p className="mt-2 max-w-2xl text-muted">Five places to start — skincare, hair care, body care, beauty tools, and lip care &amp; makeup, each a complete, connected guide to part of your routine.</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {CATEGORIES.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 110} className="flex">
+            <Reveal key={c.slug} delay={i * 110} variant={i % 2 ? "fade-right" : "fade-left"} className="flex">
               <article className="card-lift group flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-card">
                 <Link href={c.href} aria-label={c.name} className="block overflow-hidden">
                   <Image src={c.image} alt={c.imageAlt} width={600} height={400} className="card-media aspect-[3/2] w-full object-cover" />
@@ -151,7 +183,7 @@ export default function Home() {
           <p className="mt-2 text-muted">Our newest featured guides — the Korean skincare routine, glass skin, and gua sha basics readers are asking about now.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {featured.map((a, i) => (
-              <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
+              <Reveal key={a.slug} delay={i * 110} variant={i === 1 ? "scale-in" : i === 0 ? "fade-left" : "fade-right"} className="flex"><ArticleCard article={a} /></Reveal>
             ))}
           </div>
         </div>
@@ -168,7 +200,7 @@ export default function Home() {
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {skincarePicks.map((a, i) => (
-            <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
+            <Reveal key={a.slug} delay={i * 110} variant={i === 1 ? "scale-in" : i === 0 ? "fade-left" : "fade-right"} className="flex"><ArticleCard article={a} /></Reveal>
           ))}
         </div>
       </section>
@@ -185,7 +217,7 @@ export default function Home() {
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {hairPicks.map((a, i) => (
-              <Reveal key={a.slug} delay={i * 110} className="flex"><ArticleCard article={a} /></Reveal>
+              <Reveal key={a.slug} delay={i * 110} variant={i === 1 ? "scale-in" : i === 0 ? "fade-left" : "fade-right"} className="flex"><ArticleCard article={a} /></Reveal>
             ))}
           </div>
         </div>
@@ -202,7 +234,7 @@ export default function Home() {
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {latestGuides.map((a, i) => (
-            <Reveal key={a.slug} delay={(i % 3) * 110} className="flex"><ArticleCard article={a} /></Reveal>
+            <Reveal key={a.slug} delay={(i % 3) * 110} variant={i % 3 === 1 ? "blur-in" : "fade-up"} className="flex"><ArticleCard article={a} /></Reveal>
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-4">
@@ -227,7 +259,7 @@ export default function Home() {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {instagramTiles.map((tile, i) => (
-              <Reveal key={tile.src} delay={i * 110} className="flex">
+              <Reveal key={tile.src} delay={i * 110} variant="scale-in" className="flex">
                 <a
                   href={SOCIAL.instagram}
                   target="_blank"
@@ -252,25 +284,26 @@ export default function Home() {
       </section>
 
       {/* TRUST */}
-      <section aria-labelledby="trust-heading" className="border-t border-line bg-sand/50">
+      <section aria-labelledby="trust-heading" className="relative border-t border-line bg-sand/50">
+        <hr aria-hidden className="divider-glow absolute inset-x-0 top-0" />
         <div className="mx-auto max-w-6xl px-4 py-14">
           <Reveal><h2 id="trust-heading" className="font-display text-3xl">Why Readers Trust Nolysora</h2></Reveal>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="card-lift rounded-xl border border-line bg-card p-6">
+            <Reveal variant="fade-left" className="flex"><div className="card-lift w-full rounded-xl border border-line bg-card p-6">
               <BookOpen className="animate-float h-6 w-6 text-sage" aria-hidden />
               <h3 className="mt-3 font-display text-xl">Research first</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">Every guide starts with widely accepted dermatology and beauty-care sources. We link to them so you can check our work.</p>
-            </div>
-            <div className="card-lift rounded-xl border border-line bg-card p-6">
+            </div></Reveal>
+            <Reveal variant="scale-in" delay={110} className="flex"><div className="card-lift w-full rounded-xl border border-line bg-card p-6">
               <FlaskConical className="animate-float h-6 w-6 text-sage" style={{ animationDelay: "-2s" }} aria-hidden />
               <h3 className="mt-3 font-display text-xl">Honest about testing</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">We clearly distinguish researched recommendations from hands-on testing — and we never invent reviews, ratings, or test results.</p>
-            </div>
-            <div className="card-lift rounded-xl border border-line bg-card p-6">
+            </div></Reveal>
+            <Reveal variant="fade-right" delay={220} className="flex"><div className="card-lift w-full rounded-xl border border-line bg-card p-6">
               <HeartHandshake className="animate-float h-6 w-6 text-sage" style={{ animationDelay: "-4s" }} aria-hidden />
               <h3 className="mt-3 font-display text-xl">Your interests first</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">Affiliate commissions never influence our editorial choices. Any affiliate relationship is disclosed clearly, every time.</p>
-            </div>
+            </div></Reveal>
           </div>
           <p className="mt-6 text-sm">
             Read our <Link href="/editorial-policy" className="font-semibold underline">Editorial Policy</Link> and{" "}

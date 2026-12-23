@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
             </p>
           </div>
-          {children}
+          <div className="page-enter">{children}</div>
         </main>
         <Footer />
       </body>
