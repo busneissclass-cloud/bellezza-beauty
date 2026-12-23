@@ -25,6 +25,7 @@ function readFavourites(): string[] {
 export function FavouriteButton({ product, className = "" }: { product: Product; className?: string }) {
   const id = `${product.category}/${product.slug}`;
   const [favourite, setFavourite] = useState(false);
+  const [pop, setPop] = useState(0);
 
   useEffect(() => {
     const sync = () => setFavourite(readFavourites().includes(id));
@@ -46,6 +47,7 @@ export function FavouriteButton({ product, className = "" }: { product: Product;
       // Storage unavailable (private mode): still update this button.
     }
     setFavourite(next.includes(id));
+    setPop((n) => n + 1);
     window.dispatchEvent(new Event(FAVOURITES_EVENT));
   }, [id]);
 
@@ -62,7 +64,8 @@ export function FavouriteButton({ product, className = "" }: { product: Product;
       className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-sm shadow-ink/10 backdrop-blur transition-transform hover:scale-105 ${className}`}
     >
       <Heart
-        className={`h-5 w-5 ${favourite ? "fill-accent-dark text-accent-dark" : "text-ink"}`}
+        key={pop}
+        className={`h-5 w-5 ${pop > 0 ? "animate-heart-pop" : ""} ${favourite ? "fill-accent-dark text-accent-dark" : "text-ink"}`}
         aria-hidden
       />
     </button>
@@ -85,7 +88,7 @@ export function PinterestSaveButton({ product, className = "" }: { product: Prod
       target="_blank"
       rel="noopener"
       aria-label={`Save ${product.brand} ${product.name} on Pinterest`}
-      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-ink shadow-sm shadow-ink/10 backdrop-blur transition-transform hover:scale-105 ${className}`}
+      className={`pin-save inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-ink shadow-sm shadow-ink/10 backdrop-blur hover:scale-105 ${className}`}
     >
       <Pin className="h-4 w-4 text-accent-dark" aria-hidden />
       Save
