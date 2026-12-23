@@ -34,7 +34,7 @@ export default function CategoryProductGrid({
               type="button"
               aria-pressed={selected}
               onClick={() => setActive(sub)}
-              className={`min-h-[44px] rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${
+              className={`btn-press min-h-[44px] rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${selected ? "animate-pop shadow-md shadow-accent/40" : ""} ${
                 selected
                   ? "border-accent bg-accent text-ink"
                   : "border-line bg-card text-muted hover:border-accent hover:text-ink"
@@ -51,9 +51,9 @@ export default function CategoryProductGrid({
         {active === "All" ? "" : ` in ${active}`}.
       </p>
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div key={active} className="animate-grid-in mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((product, i) => (
-          <Reveal key={`${product.category}-${product.slug}`} delay={(i % 3) * 90} className="flex">
+          <Reveal key={`${product.category}-${product.slug}`} delay={(i % 3) * 90} variant={i % 3 === 1 ? "scale-in" : "fade-up"} className="flex">
             <ProductCard product={product} />
           </Reveal>
         ))}

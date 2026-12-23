@@ -172,8 +172,10 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-ink text-cream transition-shadow duration-500 ${
-        scrolled ? "shadow-[0_18px_40px_-18px_rgba(41,37,34,0.65)]" : ""
+      className={`sticky top-0 z-50 text-cream transition-all duration-500 ${
+        scrolled
+          ? "bg-ink/92 shadow-[0_18px_40px_-18px_rgba(41,37,34,0.65)] backdrop-blur-md"
+          : "bg-ink"
       }`}
     >
       {/* Thin gold line across the top */}
@@ -188,7 +190,7 @@ export default function Header() {
         >
           <Link
             href="/"
-            className="group flex min-h-11 flex-col items-center justify-center leading-none"
+            className="group flex min-h-11 flex-col items-center justify-center leading-none transition-transform duration-500 hover:scale-[1.03]"
             aria-label="Nolysora — home"
           >
             <span className="flex items-center gap-3">
@@ -196,7 +198,7 @@ export default function Header() {
                 className="grid h-9 w-9 place-items-center rounded-full border border-accent/70 font-display text-base font-bold text-sand transition-transform duration-500 group-hover:rotate-[360deg]"
                 aria-hidden
               >
-                B
+                N
               </span>
               <span className="text-shimmer font-display text-3xl font-bold tracking-wide">
                 {SITE_NAME}

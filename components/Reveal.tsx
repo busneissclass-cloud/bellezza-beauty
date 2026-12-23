@@ -7,16 +7,21 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
  * arms the hidden state in globals.css. If JS never runs, nothing
  * is ever hidden. Elements already in view reveal immediately.
  */
+export type RevealVariant = "fade-up" | "fade-left" | "fade-right" | "scale-in" | "blur-in";
+
 export default function Reveal({
   children,
   delay = 0,
   className = "",
+  variant = "fade-up",
   as: Tag = "div",
 }: {
   children: ReactNode;
   /** stagger delay in ms */
   delay?: number;
   className?: string;
+  /** entrance style; all collapse to visible under reduced-motion */
+  variant?: RevealVariant;
   as?: "div" | "section" | "article" | "li" | "span";
 }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -49,7 +54,7 @@ export default function Reveal({
 
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag ref={ref as any} className={`reveal ${className}`} style={style}>
+    <Tag ref={ref as any} data-variant={variant} className={`reveal ${className}`} style={style}>
       {children}
     </Tag>
   );
